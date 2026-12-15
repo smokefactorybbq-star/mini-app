@@ -24,13 +24,14 @@ function loadMenu() {
   const categories = literal('CATEGORIES');
   const variants = literal('SIZE_VARIANTS');
   const fees = literal('DELIVERY_FEES');
+  const surcharge = literal('NY_DELIVERY_SURCHARGE');
   const ny = literal('NY_CATEGORY');
   const salads = literal('SALAD_NAMES');
   const bundle = literal('SALAD_BUNDLE');
   const bundlePrice = literal('SALAD_BUNDLE_PRICE');
   const dishes = new Map();
   const validPrice = price => Number.isSafeInteger(price) && price > 0;
-  if (!record(categories) || !record(variants) || !record(fees) ||
+  if (!record(categories) || !record(variants) || !record(fees) || !Number.isSafeInteger(surcharge) || surcharge < 0 ||
       !Object.values(fees).every(fee => Number.isSafeInteger(fee) && fee >= 0)) {
     throw new Error('Invalid menu or delivery fees');
   }
@@ -54,10 +55,10 @@ function loadMenu() {
       !bundle || typeof bundle !== 'string' || dishes.has(bundle)) {
     throw new Error('Invalid salad offer');
   }
-  return {dishes, fees, salads, bundle, bundlePrice};
+  return {dishes, fees, surcharge, salads, bundle, bundlePrice};
 }
 
-const {dishes, fees, salads, bundle, bundlePrice} = loadMenu();
+const {dishes, fees, surcharge, salads, bundle, bundlePrice} = loadMenu();
 
 function priceCart(cart) {
   if (!record(cart)) throw new Error('INVALID_CART');
@@ -112,15 +113,19 @@ function text(value, max, required = true) {
   return value.trim();
 }
 
-function fulfillment(body) {
+function deliveryFeeForDistrict(district, holiday) {
+  if (typeof district !== 'string' || !Object.hasOwn(fees, district)) throw new Error('INVALID_CART');
+  return fees[district] + (holiday ? surcharge : 0);
+}
+
+function fulfillment(body, holiday) {
   const {fulfillmentType, deliveryDistrict} = body;
   if (fulfillmentType === 'PICKUP' && deliveryDistrict === 'PICKUP') {
     return {fulfillmentType, deliveryDistrict, delivery: 0, location: null,
       address: 'Самовывоз Smoke Factory BBQ', address_plain: 'Самовывоз'};
   }
-  if (fulfillmentType !== 'DELIVERY' || typeof deliveryDistrict !== 'string' || !Object.hasOwn(fees, deliveryDistrict)) {
-    throw new Error('INVALID_CART');
-  }
+  if (fulfillmentType !== 'DELIVERY') throw new Error('INVALID_CART');
+  const delivery = deliveryFeeForDistrict(deliveryDistrict, holiday);
   const address_plain = text(body.address_plain, 500);
   let location = null;
   let address = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address_plain);
@@ -132,7 +137,7 @@ function fulfillment(body) {
     location = {lat, lng};
     address = 'https://maps.google.com/?q=' + lat + ',' + lng;
   }
-  return {fulfillmentType, deliveryDistrict, delivery: fees[deliveryDistrict], location, address, address_plain};
+  return {fulfillmentType, deliveryDistrict, delivery, location, address, address_plain};
 }
 
 function normalizeOrder(body, payerPhone) {
@@ -144,7 +149,7 @@ function normalizeOrder(body, payerPhone) {
     throw new Error('INVALID_PHONE');
   }
   const {items, itemsTotal, holiday} = priceCart(body.items);
-  const destination = fulfillment(body);
+  const destination = fulfillment(body, holiday);
   if (!Number.isInteger(bonusRequested) || bonusRequested < 0 || bonusRequested > Math.floor(itemsTotal / 5)) {
     throw new Error('INVALID_BONUS');
   }
@@ -159,4 +164,4 @@ function normalizeOrder(body, payerPhone) {
   return order;
 }
 
-module.exports = {normalizeOrder, validTime};
+module.exports = {normalizeOrder, validTime, deliveryFeeForDistrict};

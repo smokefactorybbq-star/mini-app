@@ -210,6 +210,11 @@ function createPayments(pool, cashbackBySpend) {
       if (row.quoted_rub !== accepted || +row.quote_until <= Date.now() || Date.parse(q.valid_until) <= Date.now()) fail('PRICE_CHANGED');
       if (!cart) fail('INVALID_CART');
       if (!cart.validTime(row.snapshot)) fail('INVALID_SCHEDULE');
+      // Reject stale quotes, but never reprice an already issued invoice.
+      const o = row.snapshot;
+      if (o.fulfillmentType === 'DELIVERY' && cart.deliveryFeeForDistrict(o.deliveryDistrict, o.holiday) !== o.delivery) {
+        fail('TOTAL_CHANGED');
+      }
       const hold = row.test ? 0 : row.snapshot.bonusRequested;
       if (!row.test) {
         await assertQueue(db);

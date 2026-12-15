@@ -506,7 +506,49 @@
     #limen-items ul{padding-left:20px;max-height:135px;overflow:auto;margin:6px 0}
     #limen-qr img{display:block;max-width:100%;height:auto;margin:auto}
     #limen-help{color:#615248}
+    #limen-check.sbp-verify{background:#913a33;color:#fff;font-size:16px}
+    #limen-pay.sbp-reopen{background:#f8f3ee;color:#79342e;font-size:14px}
+    #limen-qr img{width:min(100%,320px)}
     #limen-when:empty,#limen-rate:empty,#limen-amount:empty{display:none}
+    #ny-delivery-fee{margin:7px 0 0;color:#884336;font-size:13px;line-height:1.4;font-weight:600}
+    #ny-delivery-fee[hidden]{display:none!important}
+    #limen-progress{
+      width:clamp(96px,15vh,124px);aspect-ratio:1;place-self:center;position:relative;
+      border-radius:50%;background:#fff;display:grid;place-items:center;isolation:isolate;
+      margin:2px auto 4px;order:-2;
+    }
+    #limen-progress img{width:100%;height:100%;object-fit:contain;border-radius:50%;display:block}
+    #limen-progress svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+    #limen-progress .sbp-wheel{animation:sbp-spin 1.12s linear infinite;transform-origin:center}
+    #limen-progress .sbp-check,
+    #limen-progress[data-step="success"] :is(.sbp-wheel,img){display:none}
+    #limen-progress[data-step="success"]{
+      width:98px;background:#e6f6ec;margin:10px auto 4px;
+      box-shadow:0 0 0 8px #f4fbf7;animation:sbp-arrive .35s ease-out both;
+    }
+    #limen-progress[data-step="success"] .sbp-check{display:block}
+    .sbp-check path{stroke-dasharray:100;stroke-dashoffset:0;animation:sbp-draw .44s .1s ease-out both}
+    #limen-state[data-success]{order:-1;display:grid;gap:7px;justify-items:center;background:none;
+      font-weight:400;color:#50453d;font-size:15px;line-height:1.48;padding:4px 0 2px;text-wrap:pretty}
+    #limen-state[data-success] strong{font-size:clamp(19px,5.3vw,23px);font-weight:750;line-height:1.22;letter-spacing:-.025em;color:#146039}
+    #limen-state[data-success] .sbp-order{font-weight:700;color:#33271f;font-variant-numeric:tabular-nums;font-size:14px}
+    #limen-done{cursor:pointer;color:#fff;background:#89372f;border:0;border-radius:24px;
+      font:inherit;font-size:16px;font-weight:700;min-height:46px;margin-top:2px;padding:10px 16px;width:100%}
+    #limen-done:hover{background:#702d27}
+    #limen-modal.sbp-complete .limen-quote{padding:10px 8px}
+    #limen-modal.sbp-complete #limen-amount{font-size:24px}
+    #limen-modal.sbp-complete #limen-when{color:#643129}
+    @keyframes sbp-spin {to{transform:rotate(360deg)}}
+    @keyframes sbp-arrive {from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+    @keyframes sbp-draw {from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+    @media(prefers-reduced-motion:reduce){
+      #limen-progress,#limen-progress .sbp-wheel,#limen-progress .sbp-check path{animation:none!important}
+    }
+    @media(max-height:690px){
+      #limen-progress,#limen-progress[data-step="success"]{width:82px}
+      #limen-modal .limen-body{gap:9px;padding:14px 14px 18px}
+      #limen-modal .limen-head{padding:12px 14px}
+    }
   </style>
 </head>
 
@@ -602,7 +644,7 @@
 
           <div id="delivery-options">
             <label class="summary-text" id="district-label">Район доставки</label>
-            <select class="input" id="district-select" aria-describedby="district-error" required>
+            <select class="input" id="district-select" aria-describedby="district-error ny-delivery-fee" required>
               <option value="" selected disabled>—</option>
               <option value="CENTRAL_KATHU">Central Phuket, Kathu — 50 ฿</option>
               <option value="BASE_UP_TOWN">Base up town — 0 ฿</option>
@@ -614,6 +656,7 @@
               <option value="PATONG">Patong — 100 ฿</option>
               <option value="KAMALA">Kamala — 150 ฿</option>
             </select>
+            <div id="ny-delivery-fee" hidden></div>
             <p id="district-error" role="alert" hidden>Обязательно выберите район доставки.</p>
 
             <div id="delivery-address-field" style="margin-top:10px">
@@ -794,6 +837,20 @@
     </div>
     <div class="limen-body">
       <div id="limen-test" hidden></div>
+      <div id="limen-progress" hidden aria-hidden="true">
+        <img src="/images/logo.jpg" alt="" width="1080" height="736">
+        <svg class="sbp-wheel" viewBox="0 0 112 112" fill="none">
+          <circle cx="56" cy="56" r="53" stroke="#f1e7df" stroke-width="4"/>
+          <g stroke-width="4.5" stroke-linecap="round">
+            <circle cx="56" cy="56" r="53" stroke="#913a33" stroke-dasharray="112 222"/>
+            <circle cx="56" cy="56" r="53" stroke="#d99654" stroke-dasharray="17 317" stroke-dashoffset="-124"/>
+          </g>
+        </svg>
+        <svg class="sbp-check" viewBox="0 0 112 112" fill="none">
+          <circle cx="56" cy="56" r="49" stroke="#1b9656" stroke-width="3"/>
+          <path d="M31 57 48 74 81 39" pathLength="100" stroke="#18834c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
       <div class="limen-quote">
         <div id="limen-baht"></div>
         <strong id="limen-amount"></strong>
@@ -804,7 +861,7 @@
         <summary></summary>
         <ul></ul>
       </details>
-      <div id="limen-state" role="status"></div>
+      <div id="limen-state" role="status" aria-atomic="true"></div>
       <div id="limen-error" role="alert" hidden></div>
       <button type="button" id="limen-pay" hidden></button>
       <button type="button" id="limen-check" hidden></button>
@@ -813,6 +870,7 @@
         <img width="320" height="320" alt="QR для оплаты через СБП">
       </details>
       <div id="limen-help" hidden></div>
+      <button id="limen-done" type="button" hidden></button>
     </div>
   </dialog>
 
@@ -1380,6 +1438,7 @@
       return Number.isFinite(target) && target >= Date.now() + 60*60*1000;
     }
     const DELIVERY_FEES={CENTRAL_KATHU:50,BASE_UP_TOWN:0,KATA_KARON:150,RAWAI:150,BANG_TAO:200,SURIN:200,CHALONG:100,PATONG:100,KAMALA:150};
+    const NY_DELIVERY_SURCHARGE = 120;
     const validDistrict=()=>Object.prototype.hasOwnProperty.call(DELIVERY_FEES,districtSelect.value);
     function syncDistrictValidation(){
       const invalid=fulfillmentType==='DELIVERY'&&!validDistrict()&&(districtTouched||Object.keys(cart).length>0);
@@ -1403,8 +1462,21 @@
     const itemsTotal = ()=> Object.values(cart).reduce((s,i)=> s + i.qty*i.price, 0) - saladDiscount(cart);
 
     function updateDeliveryFee(){
-      deliveryFee = fulfillmentType === 'PICKUP' ? 0 : (validDistrict()?DELIVERY_FEES[districtSelect.value]:0);
-      deliveryFeeEl.textContent = fulfillmentType==='DELIVERY'&&!validDistrict()?'—':deliveryFee;
+      const delivery = fulfillmentType === 'DELIVERY';
+      const extra = delivery && hasHolidayItems() ? NY_DELIVERY_SURCHARGE : 0;
+      const note = document.getElementById('ny-delivery-fee');
+      note.hidden = !extra;
+      if(extra) note.textContent = ruOrEn(
+        'Новогоднее меню · в тариф уже включено +' + extra + ' ฿ за заказ',
+        'New Year’s menu · rates include an extra ' + extra + ' ฿ per order');
+      // Render from base fees every time, including when the last holiday item is removed.
+      for(const option of districtSelect.options){
+        if(!option.value) continue;
+        const label = option.textContent.split(' — ')[0] + ' — ' + (DELIVERY_FEES[option.value] + extra) + ' ฿';
+        if(option.textContent !== label) option.textContent = label;
+      }
+      deliveryFee = delivery && validDistrict() ? DELIVERY_FEES[districtSelect.value] + extra : 0;
+      deliveryFeeEl.textContent = delivery && !validDistrict() ? '—' : deliveryFee;
     }
 
     function getBonusBalance(){
@@ -2832,6 +2904,7 @@
         qr.querySelector('summary').textContent=t('Показать QR для другого устройства','Show QR for another device');
         qr.querySelector('img').alt=t('QR для оплаты через СБП','SBP payment QR');
         updatePhone();
+        if(modal.open) draw();
       }
       function updatePhone() {
         el('phone-row').hidden=!radio.checked || radio.disabled;
@@ -2841,12 +2914,47 @@
         return Number(value).toLocaleString(t('ru-RU','en-US'),{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
       }
       function openModal(){
-        if(!modal.open){ modal.showModal(); lockBodyScroll(); }
+        if(!modal.open){ draw(); modal.showModal(); lockBodyScroll(); modal.scrollTop=0; }
       }
       function hasPending(p) {
         return p && (['pending','creating'].includes(p.state) || (p.state==='paid' && !p.test && !p.orderNumber));
       }
       function expired(stamp) { return !stamp || Date.parse(stamp)<=Date.now(); }
+      // A returned browser or a completed sandbox invoice is not proof of a live order.
+      const progress=el('progress'), state=el('state'), done=el('done');
+      done.onclick=()=>modal.close();
+      function paymentFeedback(p,text){
+        const complete=p?.state==='paid' && p.test===false && !!p.orderNumber;
+        const waiting=!errorText && (uncertain || p?.state==='creating' ||
+          (p?.state==='pending' && !p.paymentLinkIssue) ||
+          (p?.state==='paid' && !p.test && !p.orderNumber));
+        const step=complete?'success':waiting?'waiting':'idle';
+        const changed=progress.dataset.step!==step;
+        progress.dataset.step=step;
+        progress.hidden=step==='idle';
+        state.toggleAttribute('data-success',complete);
+        modal.classList.toggle('sbp-complete',complete);
+        done.hidden=!complete;
+        if(complete){
+          const message=t('Ваш заказ уже готовится. Менеджер дополнительно сообщит о времени доставки.',
+                          'Your order is already being prepared. Our manager will contact you with the delivery time.');
+          const title=t('Платеж прошел успешно!','Payment successful!');
+          const number=t('Заказ № ','Order #')+p.orderNumber;
+          done.textContent=t('Готово','Done');
+          if(changed || state.dataset.receipt!==number){
+            state.dataset.receipt=number;
+            state.replaceChildren(holidayElement('strong','',title), ' ', holidayElement('span','',message), ' ',
+              holidayElement('span','sbp-order',number));
+          }
+          if(changed) {
+            el('items').open=false;
+            modal.scrollTop=0;
+            if(modal.open) done.focus({preventScroll:true});
+          }
+        }else if(state.textContent!==text){
+          state.textContent=text;
+        }
+      }
       function draw(){
         const p=payment;
         const isNew=p?.state==='new', pending=p?.state==='pending';
@@ -2878,24 +2986,26 @@
           'The payment link has expired. Checking the final status.');
         else if(pending && p.amountChanged) text=t('Обменник уточнил сумму. Проверьте её и нажмите «Оплатить», если согласны.',
           'The amount changed. Check the new total and tap Pay to accept it.');
-        else if(pending) text=t('После оплаты вернитесь в мини-приложение. Мы проверим платёж автоматически. Чек отправлять не нужно.',
-          'Return here after payment. Confirmation is automatic. No receipt upload is needed.');
+        else if(pending) text=t('Ждём подтверждения банка. Если уже оплатили, не переводите деньги повторно.',
+          'Waiting for bank confirmation. If you have already paid, do not pay again.');
         else if(p?.state==='creating') text=t('Создаём платёж. Не оформляйте заказ повторно.','Creating your payment. Please do not reorder.');
         else if(p?.state==='paid'){
           text=p.test?t('Тестовая оплата подтверждена.','Test payment confirmed.')
-            :p.orderNumber?t('Оплата получена. Заказ № ','Payment received. Order #')+p.orderNumber+t(' принят.',' accepted.')
             :t('Оплата получена. Оформляем заказ. Не платите повторно.','Payment received. Processing your order. Do not pay twice.');
         } else if(p?.state==='declined') text=t('Платёж отклонён. Заказ не оформлен.','Payment declined. No order placed.');
         else if(p?.state==='expired') text=t('Срок оплаты истёк. Заказ не оформлен.','Payment expired. No order placed.');
-        el('state').textContent=text;
+        paymentFeedback(p,text);
         el('error').textContent=errorText;
         el('error').hidden=!errorText;
         pay.hidden=!canPay;
         pay.disabled=inFlight || !canPay;
-        pay.textContent=inFlight?t('Подождите…','Please wait…'):t('Оплатить','Pay');
+        pay.textContent=inFlight?t('Подождите…','Please wait…')
+          :pending && !p.amountChanged?t('Открыть тот же счёт СБП','Open the same SBP invoice'):t('Оплатить','Pay');
+        pay.classList.toggle('sbp-reopen',pending && !p.amountChanged);
         const update=!uncertain && (!p || isNew);
         check.hidden=!(uncertain || (update && draft) || hasPending(p) || (!p && pendingId));
         check.disabled=inFlight;
+        check.classList.toggle('sbp-verify',pending && !p.amountChanged);
         check.textContent=update && draft?t('Обновить сумму','Refresh amount'):t('Проверить оплату','Check payment');
         qr.hidden=!(linkValid && p.qr && !uncertain);
         const img=qr.querySelector('img');
@@ -2995,7 +3105,7 @@
               else { uncertain=false; remember(''); }
             }catch(_) {}
           }
-          if(action==='pay' && ['PRICE_CHANGED','INVALID_BONUS','INVALID_SCHEDULE','BOT_QUEUE_UNAVAILABLE'].includes(error.code)){
+          if(action==='pay' && ['PRICE_CHANGED','INVALID_BONUS','INVALID_SCHEDULE','BOT_QUEUE_UNAVAILABLE','TOTAL_CHANGED'].includes(error.code)){
             uncertain=false; remember('');
           }
           showError(error);
