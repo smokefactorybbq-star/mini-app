@@ -481,6 +481,32 @@
     .ny-info{font-size:13px;color:#684b34;line-height:1.45}
     #ny-confirm,.ny-history{color:#88352d;font-size:15px;font-weight:700;line-height:1.35}
     .ny-history{margin-top:5px;font-size:13px}
+    /* Банк РФ · LimenThai */
+    #limen-phone-row[hidden],#limen-modal [hidden],#limen-resume[hidden]{display:none!important}
+    #limen-phone-row{display:grid;gap:7px;color:#4d4239;font-size:14px;font-weight:700}
+    #limen-phone-row small{font-weight:400;line-height:1.45;font-size:13px;color:#6c6055}
+    #limen-modal{margin:auto;border:0;border-radius:22px;width:min(440px,94vw);padding:0;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:#fff;color:#2a231e;box-shadow:0 12px 44px #24150740}
+    #limen-modal::backdrop{background:rgba(26,20,17,.62)}
+    .limen-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:17px 20px;background:white;border-bottom:1px solid #ede4da;z-index:1}
+    .limen-brand{color:#8b4635;font-size:12px;font-weight:700;letter-spacing:.025em}
+    #limen-title{font-size:23px;font-family:Georgia,serif;margin:4px 0 0;line-height:1.1}
+    #limen-close{color:#4c433b;border:1px solid #e2dbd3;border-radius:50%;width:40px;height:40px;flex-shrink:0;font-size:25px;line-height:1;cursor:pointer;background:#faf8f4}
+    .limen-body{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:18px 20px 22px;text-align:center;font-size:14px;line-height:1.45}
+    .limen-quote{background:#faf6ef;border-radius:16px;border:1px solid #eee1d0;padding:14px 8px;color:#625348;font-variant-numeric:tabular-nums}
+    #limen-amount{display:block;font-size:clamp(26px,7.5vw,34px);line-height:1.2;font-weight:800;letter-spacing:-.04em;color:#2a211b;margin:4px 0}
+    #limen-when{font-weight:650;color:#86382f}
+    #limen-state{white-space:pre-line;color:#4f463e}
+    #limen-error,#limen-test{background:#fff0e7;color:#853421;border-radius:12px;padding:10px;overflow-wrap:anywhere}
+    #limen-test{background:#fff5d6;color:#755016}
+    #limen-pay,#limen-check,#limen-resume{background:#913a33;color:white;border:0;border-radius:22px;padding:12px 14px;font:inherit;font-weight:700;min-height:46px;width:100%;cursor:pointer;font-size:16px}
+    #limen-check,#limen-resume{background:#f4efe8;color:#49382d;font-size:14px}
+    #limen-modal button:disabled{opacity:.55;cursor:wait}
+    #limen-modal details{font-size:14px;text-align:left}
+    #limen-modal summary{color:#873a32;cursor:pointer;text-align:center;font-weight:650;padding:5px}
+    #limen-items ul{padding-left:20px;max-height:135px;overflow:auto;margin:6px 0}
+    #limen-qr img{display:block;max-width:100%;height:auto;margin:auto}
+    #limen-help{color:#615248}
+    #limen-when:empty,#limen-rate:empty,#limen-amount:empty{display:none}
   </style>
 </head>
 
@@ -646,9 +672,15 @@
         <div class="pay-group" id="pay-group">
           <label><input type="radio" name="payment" value="PromptPay" checked> PromptPay (Thai bank)</label>
           <label id="cash-payment-label"><input type="radio" id="cash-payment" name="payment" value="Cash"> <span id="cash-payment-text">Cash (только самовывоз)</span></label>
-          <label><input type="radio" name="payment" value="Банк РФ"> Банк РФ</label>
+          <label><input type="radio" name="payment" id="limen-radio" value="Банк РФ"> <span id="limen-label">Банк РФ · СБП</span></label>
         </div>
 
+        <label id="limen-phone-row" hidden>
+          <span id="limen-phone-title"></span>
+          <input type="tel" id="limen-phone" class="input" maxlength="30" autocomplete="tel" placeholder="+79161234567" aria-describedby="limen-phone-hint">
+          <small id="limen-phone-hint"></small>
+        </label>
+        <button type="button" id="limen-resume" hidden></button>
         <button class="checkout-btn" id="checkout-btn" disabled>Place order</button>
       </div>
     </aside>
@@ -751,6 +783,38 @@
       </div>
     </div>
   </div>
+
+  <dialog id="limen-modal" aria-labelledby="limen-title">
+    <div class="limen-head">
+      <div>
+        <span class="limen-brand">Smoke Factory BBQ · LimenThai</span>
+        <h2 id="limen-title">Банк РФ · СБП</h2>
+      </div>
+      <button id="limen-close" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <div class="limen-body">
+      <div id="limen-test" hidden></div>
+      <div class="limen-quote">
+        <div id="limen-baht"></div>
+        <strong id="limen-amount"></strong>
+        <div id="limen-rate"></div>
+      </div>
+      <div id="limen-when"></div>
+      <details id="limen-items" hidden>
+        <summary></summary>
+        <ul></ul>
+      </details>
+      <div id="limen-state" role="status"></div>
+      <div id="limen-error" role="alert" hidden></div>
+      <button type="button" id="limen-pay" hidden></button>
+      <button type="button" id="limen-check" hidden></button>
+      <details id="limen-qr" hidden>
+        <summary></summary>
+        <img width="320" height="320" alt="QR для оплаты через СБП">
+      </details>
+      <div id="limen-help" hidden></div>
+    </div>
+  </dialog>
 
   <!-- Time & Comment Modal -->
   <div class="modal-backdrop" id="time-modal">
@@ -1425,12 +1489,20 @@
       const shouldShow = fulfillmentType === 'PICKUP' ? hasContact : Boolean(customer.address);
       if(shouldShow){
         addrSummary.style.display='';
-        const addressLine = fulfillmentType === 'PICKUP'
-          ? `<div><strong>Получение:</strong> Самовывоз</div>`
-          : `<div><strong>${t.address}:</strong> <a href="${buildAddressUrl()}" target="_blank" rel="noopener">${customer.address}</a></div>`;
-        addrSummary.innerHTML= addressLine +
-          `<div><strong>${t.name}:</strong> ${customer.name||''}</div>` +
-          `<div><strong>${t.phone}:</strong> ${customer.phone||''}</div>`;
+        const line = (title, value)=>{
+          const row=document.createElement('div');
+          const label=document.createElement('strong');
+          label.textContent=title+': ';
+          row.append(label,value);
+          return row;
+        };
+        const link = document.createElement('a');
+        link.href=buildAddressUrl(); link.target='_blank'; link.rel='noopener';
+        link.textContent=customer.address;
+        addrSummary.replaceChildren(
+          fulfillmentType==='PICKUP' ? line(ruOrEn('Получение','Method'),ruOrEn('Самовывоз','Pickup')) : line(t.address,link),
+          line(t.name,customer.name || ''),line(t.phone,customer.phone || '')
+        );
       }else{
         addrSummary.style.display='none';
       }
@@ -1450,6 +1522,7 @@
       document.getElementById('hero-heading').innerHTML=language==='ru'?'Русская кухня.<br>Американский смокер.':'Russian cuisine.<br>American smoker.';
       document.getElementById('hero-intro').textContent=language==='ru'?'Любимые домашние блюда и мясо из американского смокера. Закажите доставку или самовывоз.':'Homestyle classics and meat from our American smoker. Order delivery or pickup.';
       document.getElementById('hero-hours').textContent=language==='ru'?'10:00–22:00 · ПН–СБ':'10:00–22:00 · MON–SAT';
+      limen.labels();
       translateHolidaySchedule();
       holidayHero.querySelector('img').alt = t.categories[NY_CATEGORY];
       holidayHero.querySelector('span').textContent = ruOrEn('Выбрать блюда ↓','Choose dishes ↓');
@@ -1557,10 +1630,13 @@
         {ok:false,error:'Ошибка ответа сервера'}
       ));
 
-      console.log('[API RESPONSE]', response.status, url, data);
+      // Payment URLs, QR codes and personal data are not written to the console.
 
       if(!response.ok || !data.ok){
-        throw new Error(data.error || `Ошибка сервера: ${response.status}`);
+        const error = new Error(data.error || `Ошибка сервера: ${response.status}`);
+        error.code = data.code;
+        error.status = response.status;
+        throw error;
       }
 
       return data;
@@ -1712,6 +1788,7 @@
         const data = await apiRequest('/api/bootstrap',{method:'POST',body:JSON.stringify({sessionKey})});
         showAuthenticatedAccount();
         applyAccountData(data);
+        limen.restore(data);
       }catch(error){
         console.warn('Account bootstrap:',error.message);
         syncRoundAccountControl(false);
@@ -2366,9 +2443,10 @@
       syncCheckoutBtn();
     }
     [addrInput,nameInput,phoneInput].forEach(el=>{
-      el.addEventListener('input',()=>syncInlineCustomer(false));
-      el.addEventListener('change',()=>syncInlineCustomer(true));
-      el.addEventListener('blur',()=>syncInlineCustomer(true));
+      el.addEventListener('input',()=>syncInlineCustomer(window.matchMedia('(min-width: 769px)').matches));
+      el.addEventListener('change',()=>syncInlineCustomer(false));
+      // Let the tap on the payment option finish before the summary changes height.
+      el.addEventListener('blur',()=>{ syncInlineCustomer(false); setTimeout(renderAddrSummary,180); });
     });
     function updateTimeButton(){
       const label = orderState.when==='scheduled' ? `${orderState.hour}:${orderState.minute}` : (language==='ru' ? 'ближайшее' : 'soonest');
@@ -2647,12 +2725,6 @@
       if (payload.bonusRequested) lines.push(`Использовано бонусов: -${payload.bonusRequested} ฿`);
       lines.push(`Итого: ${payload.total} ฿`);
       lines.push(`Оплата: ${payload.payMethod}`);
-      if(payload.payMethod === 'Банк РФ' && Number(payload.rubTotal || payload.rub_total) > 0){
-        const rubTotal = Math.round(Number(payload.rubTotal || payload.rub_total));
-        const rubRate = Number(payload.rubRate || payload.rub_rate || 0);
-        lines.push(`К оплате в рублях: ${rubTotal} ₽`);
-        if(Number.isFinite(rubRate) && rubRate > 0) lines.push(`Курс: 1 ฿ = ${rubRate.toFixed(2)} ₽`);
-      }
       lines.push(`Телефон: ${payload.phone}`);
       lines.push(`Имя: ${payload.name}`);
       if(payload.fulfillmentType !== 'PICKUP') lines.push(`Адрес: ${payload.address_plain || payload.address}`);
@@ -2664,6 +2736,7 @@
     }
 
     async function sendOrderPayload(payload){
+      if(payload.payMethod==='Банк РФ') return; // Создание заказа только через LimenThai.
       try {
         checkoutBtn.disabled = true;
         checkoutBtn.textContent = language==='ru' ? 'Отправляем…' : 'Sending…';
@@ -2725,50 +2798,261 @@
       lockBodyScroll();
     }
 
-    // Банк РФ: берём установленный менеджером курс с сервера,
-    // считаем рубли и только после этого показываем присланный QR.
-    async function openRussianBankModal(payload){
-      const amountBaht=Number(payload && payload.total || 0);
-      if(!Number.isFinite(amountBaht) || amountBaht<=0){
-        alert(language==='ru'?'Некорректная сумма заказа.':'Invalid order total.');
-        return;
+    // Оплата через СБП проходит на сервере. В Telegram.sendData отправляются
+    // только оставшиеся способы оплаты, иначе заказ был бы создан дважды.
+    const limen = (() => {
+      const el = id => document.getElementById('limen-'+id);
+      const modal=el('modal'), radio=el('radio'), phone=el('phone');
+      const pay=el('pay'), check=el('check'), resume=el('resume'), qr=el('qr');
+      const endpoint='/api/payments/limenthai';
+      const t = (ru,en) => ruOrEn(ru,en);
+      let payment=null, draft=null, inFlight=false, pendingId='', restoring=false;
+      let errorText='', requireQuote=false, activeOwner='', uncertain=false;
+      const storageKey = ()=>'sf-limen-payment-'+activeOwner;
+      function remember(id) {
+        pendingId=id || '';
+        try {
+          if(pendingId) localStorage.setItem(storageKey(),pendingId);
+          else localStorage.removeItem(storageKey());
+        } catch(_) {}
+        resume.hidden=!pendingId;
       }
-
-      try{
-        const response=await fetch('/api/exchange-rate',{cache:'no-store'});
-        const data=await response.json().catch(()=>({}));
-        const rate=Number(data && data.rate);
-
-        if(!response.ok || !data.ok || !Number.isFinite(rate) || rate<=0){
-          throw new Error((data && data.error) || 'RATE_NOT_SET');
+      function readId() {
+        try { return localStorage.getItem(storageKey()) || ''; } catch(_) { return ''; }
+      }
+      function labels() {
+        el('label').textContent=t('Банк РФ · СБП','Russian bank · SBP');
+        el('phone-title').textContent=t('Телефон плательщика СБП','SBP payer phone number');
+        el('phone-hint').textContent=t('Номер с кодом страны, привязанный к банку плательщика. Передаётся LimenThai для сверки.',
+          'Include the country code. LimenThai uses this number to verify the payer’s bank account.');
+        resume.textContent=t('Проверить платёж СБП','Check SBP payment');
+        el('title').textContent=el('label').textContent;
+        el('close').setAttribute('aria-label',t('Закрыть','Close'));
+        el('items').querySelector('summary').textContent=t('Состав заказа','Order details');
+        qr.querySelector('summary').textContent=t('Показать QR для другого устройства','Show QR for another device');
+        qr.querySelector('img').alt=t('QR для оплаты через СБП','SBP payment QR');
+        updatePhone();
+      }
+      function updatePhone() {
+        el('phone-row').hidden=!radio.checked || radio.disabled;
+        phone.required=!el('phone-row').hidden;
+      }
+      function formatAmount(value,decimals=0) {
+        return Number(value).toLocaleString(t('ru-RU','en-US'),{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
+      }
+      function openModal(){
+        if(!modal.open){ modal.showModal(); lockBodyScroll(); }
+      }
+      function hasPending(p) {
+        return p && (['pending','creating'].includes(p.state) || (p.state==='paid' && !p.test && !p.orderNumber));
+      }
+      function expired(stamp) { return !stamp || Date.parse(stamp)<=Date.now(); }
+      function draw(){
+        const p=payment;
+        const isNew=p?.state==='new', pending=p?.state==='pending';
+        const refreshQuote=isNew && (expired(p.quoteExpiresAt) || requireQuote);
+        const linkValid=pending && !expired(p.expiresAt) && !!p.paymentUrl;
+        const canPay=!uncertain && ((isNew && !refreshQuote && !!draft) || linkValid);
+        el('test').hidden=!p?.test;
+        el('test').textContent=t('Тестовый режим. Деньги не списываются, заказ не передаётся на кухню.',
+          'Test mode. No charge or kitchen order will be made.');
+        el('baht').textContent=p || draft ? t('Сумма заказа · ','Order total · ')+formatAmount(p?.totalThb ?? draft.order.total)+' ฿'
+          : t('Проверяем платёж…','Checking payment…');
+        el('amount').textContent=p?.amountRub?formatAmount(p.amountRub,2)+' ₽':'';
+        el('rate').textContent=p?.rate?t('Курс LimenThai · 1 ฿ = ','LimenThai rate · 1 ฿ = ')+p.rate+' ₽':'';
+        el('when').textContent=p?.time ? (p.method==='PICKUP'?t('Самовывоз','Pickup'):t('Доставка','Delivery'))
+          +' · '+p.date.split('-').reverse().join('.')+' · '+p.time : '';
+        el('items').hidden=!p?.items?.length;
+        el('items').querySelector('ul').replaceChildren(...(p?.items||[]).map(item=>
+          holidayElement('li','',getDishName(item.name)+' × '+item.qty)));
+        let text='';
+        if(uncertain) text=t('Проверяем платёж. Не переводите деньги повторно.',
+          'Checking the payment. Do not pay twice.');
+        else if(!p && inFlight) text=t('Получаем сумму в рублях…','Getting the amount in rubles…');
+        else if(isNew) text=refreshQuote?t('Срок действия курса истёк. Обновите сумму.','The quote has expired. Refresh the amount.')
+          :t('Предварительная сумма. После нажатия «Оплатить» LimenThai зафиксирует сумму в рублях и откроет страницу выбора банка.',
+             'Estimated amount. Tap Pay to lock in the ruble total and choose your bank.');
+        else if(pending && p.paymentLinkIssue) text=t('Ссылка для оплаты недоступна. Проверьте статус или свяжитесь с менеджером.',
+          'The payment link is unavailable. Check the status or contact the manager.');
+        else if(pending && expired(p.expiresAt)) text=t('Срок оплаты истёк. Проверяем итоговый статус.',
+          'The payment link has expired. Checking the final status.');
+        else if(pending && p.amountChanged) text=t('Обменник уточнил сумму. Проверьте её и нажмите «Оплатить», если согласны.',
+          'The amount changed. Check the new total and tap Pay to accept it.');
+        else if(pending) text=t('После оплаты вернитесь в мини-приложение. Мы проверим платёж автоматически. Чек отправлять не нужно.',
+          'Return here after payment. Confirmation is automatic. No receipt upload is needed.');
+        else if(p?.state==='creating') text=t('Создаём платёж. Не оформляйте заказ повторно.','Creating your payment. Please do not reorder.');
+        else if(p?.state==='paid'){
+          text=p.test?t('Тестовая оплата подтверждена.','Test payment confirmed.')
+            :p.orderNumber?t('Оплата получена. Заказ № ','Payment received. Order #')+p.orderNumber+t(' принят.',' accepted.')
+            :t('Оплата получена. Оформляем заказ. Не платите повторно.','Payment received. Processing your order. Do not pay twice.');
+        } else if(p?.state==='declined') text=t('Платёж отклонён. Заказ не оформлен.','Payment declined. No order placed.');
+        else if(p?.state==='expired') text=t('Срок оплаты истёк. Заказ не оформлен.','Payment expired. No order placed.');
+        el('state').textContent=text;
+        el('error').textContent=errorText;
+        el('error').hidden=!errorText;
+        pay.hidden=!canPay;
+        pay.disabled=inFlight || !canPay;
+        pay.textContent=inFlight?t('Подождите…','Please wait…'):t('Оплатить','Pay');
+        const update=!uncertain && (!p || isNew);
+        check.hidden=!(uncertain || (update && draft) || hasPending(p) || (!p && pendingId));
+        check.disabled=inFlight;
+        check.textContent=update && draft?t('Обновить сумму','Refresh amount'):t('Проверить оплату','Check payment');
+        qr.hidden=!(linkValid && p.qr && !uncertain);
+        const img=qr.querySelector('img');
+        if(!qr.hidden && img.getAttribute('src')!==p.qr) img.src=p.qr;
+        if(qr.hidden) { qr.open=false; img.removeAttribute('src'); }
+        el('help').hidden=!(errorText || p?.paymentLinkIssue || ['declined','expired'].includes(p?.state));
+        if(!el('help').hidden) el('help').replaceChildren(t('Связаться с ','Contact our '),managerLink());
+      }
+      function visit(p){
+        if(!modal.open || !p.paymentUrl || p.state!=='pending' || expired(p.expiresAt)) return;
+        const app=window.Telegram?.WebApp;
+        if(app?.openLink && app.platform!=='unknown'){
+          try { app.openLink(p.paymentUrl); return; } catch(_) {}
         }
-
-        const rubTotal=Math.round(amountBaht*rate);
-        payload.rubRate=rate;
-        payload.rub_rate=rate;
-        payload.rubTotal=rubTotal;
-        payload.rub_total=rubTotal;
-        payload.summary=buildSummaryText(payload);
-
-        pendingPaymentPayload=payload;
-        paymentQrTitle.textContent=language==='ru'?'Оплата Банк РФ':'Russian bank payment';
-        paymentQrImage.src='/images/rf-bank-qr.jpg';
-        paymentQrImage.alt='Банк РФ QR';
-        paymentQrTotal.innerHTML=(language==='ru'
-          ? `К оплате: <strong>${rubTotal.toLocaleString('ru-RU')} ₽</strong><div style="font-size:14px;font-weight:600;margin-top:6px">Курс: 1 ฿ = ${rate.toFixed(2)} ₽</div>`
-          : `Total: <strong>${rubTotal.toLocaleString('en-US')} RUB</strong><div style="font-size:14px;font-weight:600;margin-top:6px">Rate: 1 THB = ${rate.toFixed(2)} RUB</div>`);
-        paymentQrNote.textContent=language==='ru'?'После оплаты, пришлите пожалуйста чек':'After payment, please send the receipt';
-        paymentPaid.textContent=language==='ru'?'Я оплатил!':'I paid!';
-        showHolidayConfirmation(payload);
-        paymentQrModal.classList.add('active');
-        lockBodyScroll();
-      }catch(e){
-        console.error('Russian bank rate error',e);
-        alert(language==='ru'
-          ? 'Курс оплаты в рублях ещё не установлен. Попросите менеджера нажать кнопку «Курс» в боте и указать значение, например 2.71.'
-          : 'The RUB payment rate is not set yet. Please contact the manager.');
+        window.open(p.paymentUrl,'_blank','noopener,noreferrer');
       }
-    }
+      function showError(error){
+        const code=error.code || '';
+        if(code==='PRICE_CHANGED') requireQuote=true;
+        const translated={
+          PRICE_CHANGED:'The rate has changed. Refresh the amount and confirm it again.',
+          INVALID_PHONE:'Check the payer phone number and the delivery phone number.',
+          INVALID_BONUS:'Your bonus balance changed. Refresh the cart.',
+          TOTAL_CHANGED:'The total changed. Refresh the cart.',
+          INVALID_SCHEDULE:'Check the pickup or delivery time in Phuket.',
+          TOO_MANY_REQUESTS:'Please wait one minute and try again.'
+        };
+        const fallback=t('Не удалось проверить оплату. Если вы уже заплатили, не платите повторно.',
+          'Could not check the payment. If you have paid, do not pay again.');
+        errorText=error.status===401?t('Откройте меню заново из Telegram и проверьте оплату.','Reopen the menu from Telegram to check the payment.')
+          :code?t(error.message,translated[code] || fallback)+' ('+code+')':fallback;
+      }
+      async function call(body) {
+        const controller=new AbortController();
+        const timer=setTimeout(()=>controller.abort(),25000);
+        try {
+          const result=await apiRequest(endpoint,{method:'POST',body:JSON.stringify(body),signal:controller.signal});
+          return result.payment;
+        } finally { clearTimeout(timer); }
+      }
+      async function request(action) {
+        if(inFlight) return;
+        if(action==='quote' && !draft) return;
+        const old=payment, id=old?.id || pendingId;
+        if(action==='pay' && (!old || old.state!=='new' || expired(old.quoteExpiresAt) || requireQuote)) return;
+        const accepted=old?.amountRub;
+        inFlight=true; errorText='';
+        if(action==='pay') { remember(id); uncertain=true; }
+        if(modal.open) draw();
+        try{
+          let next;
+          if(action==='resume'){
+            if(id){
+              try { next=await call({action:'status',paymentId:id}); }
+              catch(e){ if(e.code!=='NOT_FOUND') throw e; }
+            }
+            if(!next || next.state==='new') next=await call({action:'resume'});
+          } else {
+            const body=action==='quote'?{action,...draft}:{action,paymentId:id};
+            if(action==='pay') body.acceptedRub=accepted;
+            next=await call(body);
+          }
+          if(!next){
+            remember(''); payment=null; uncertain=false;
+            if(modal.open) modal.close();
+            return;
+          }
+          payment=next;
+          requireQuote=false; uncertain=false;
+          if(next.state==='new' && !draft){
+            remember(''); payment=null;
+            if(modal.open) modal.close();
+            return;
+          }
+          if(action==='resume' && !modal.open) openModal();
+          remember(hasPending(next)?next.id:'');
+          if(next.state==='paid' && next.orderNumber && !next.test){
+            if(draft?.order.orderRequestId===next.orderRequestId && old?.orderNumber!==next.orderNumber){
+              // The customer may have added more dishes while the bank was open.
+              for(const [name,ordered] of Object.entries(draft.order.items)){
+                if(cart[name] && (cart[name].qty-=ordered.qty)<=0) delete cart[name];
+              }
+              bonusApplied=0; bonusTouched=false;
+              phone.value=''; renderCartItems(); updateTotals();
+            }
+            draft=null;
+            void bootstrapAccount();
+          }
+          if(['expired','declined'].includes(next.state) && !next.test) void bootstrapAccount();
+          if(action==='pay' && next.amountRub===accepted && !next.amountChanged) visit(next);
+        } catch(error) {
+          if((action==='status' || action==='resume') && id) uncertain=true;
+          if(error.code==='ALREADY_PENDING'){
+            try {
+              const active=await call({action:'resume'});
+              if(active){ payment=active; draft=null; uncertain=false; remember(active.id); }
+              else { uncertain=false; remember(''); }
+            }catch(_) {}
+          }
+          if(action==='pay' && ['PRICE_CHANGED','INVALID_BONUS','INVALID_SCHEDULE','BOT_QUEUE_UNAVAILABLE'].includes(error.code)){
+            uncertain=false; remember('');
+          }
+          showError(error);
+        } finally {
+          inFlight=false;
+          if(modal.open) draw();
+        }
+      }
+      async function start(order){
+        if(inFlight) return;
+        if(pendingId){ openModal(); await request('resume'); return; }
+        if(radio.disabled || !phone.reportValidity()) return;
+        const payerPhone=phone.value.replace(/[ ()-]/g,'');
+        if(!/^\+[1-9]\d{7,14}$/.test(payerPhone)){
+          phone.setCustomValidity(t('Введите номер плательщика с кодом страны, например +79161234567.',
+            'Enter the country code and phone, for example +79161234567.'));
+          phone.reportValidity(); return;
+        }
+        draft={order,payerPhone}; payment=null; requireQuote=false; uncertain=false;
+        openModal();
+        await request('quote');
+      }
+      function restore(data){
+        radio.disabled=data.limenEnabled===false;
+        radio.parentElement.classList.toggle('disabled',radio.disabled);
+        if(radio.disabled && radio.checked) document.querySelector('[name="payment"][value="PromptPay"]').checked=true;
+        updatePhone();
+        const owner=data.profile?.telegramId;
+        if(radio.disabled || !owner || restoring || activeOwner===owner) return;
+        activeOwner=owner;
+        pendingId=readId(); resume.hidden=!pendingId;
+        restoring=true;
+        request('resume').finally(()=>{ restoring=false; });
+      }
+      phone.addEventListener('input',()=>phone.setCustomValidity(''));
+      qr.addEventListener('toggle',()=>{
+        if(qr.open && modal.open) requestAnimationFrame(()=>{ modal.scrollTop=modal.scrollHeight; });
+      });
+      el('close').onclick=()=>modal.close();
+      modal.addEventListener('close',()=>{ unlockBodyScroll(); });
+      resume.onclick=()=>{ openModal(); void request('resume'); };
+      pay.onclick=()=>{
+        if(payment?.state==='pending') visit(payment);
+        else void request('pay');
+      };
+      check.onclick=()=>void request(!payment && pendingId?'resume':
+        (uncertain || hasPending(payment) || !draft?'status':'quote'));
+      for(const r of document.querySelectorAll('[name="payment"]')) r.addEventListener('change',updatePhone);
+      const poll=()=>{ if(modal.open && !document.hidden && (hasPending(payment)||uncertain)) void request('status'); };
+      setInterval(poll,15000);
+      document.addEventListener('visibilitychange',poll);
+      setInterval(()=>{
+        if(!modal.open || !payment || pay.hidden) return;
+        if(expired(payment.state==='new'?payment.quoteExpiresAt:payment.expiresAt)) draw();
+      },1000);
+      return {start,restore,labels};
+    })();
 
     // The payment modal intentionally has no Cancel button, no X and no backdrop-close.
     paymentPaid.addEventListener('click',async()=>{
@@ -2783,11 +3067,6 @@
     function showPromptPay(payload){
       openPromptPayModal(payload);
     }
-
-    async function showRussianBank(payload){
-      await openRussianBankModal(payload);
-    }
-
 
     async function submitOrder() {
       if(fulfillmentType==='DELIVERY'&&!validDistrict()){districtTouched=true;syncDistrictValidation();districtSelect.focus();return;}
@@ -2844,11 +3123,17 @@
         orderWhen: whenVal,
         payMethod
       };
-      payload.summary = buildSummaryText(payload);
+      if(payMethod!=='Банк РФ') payload.summary = buildSummaryText(payload);
       if(payMethod==='PromptPay') {
         showPromptPay(payload);
       } else if(payMethod==='Банк РФ') {
-        await showRussianBank(payload);
+        if(!holiday) payload.orderDate = new Date(Date.now()+7*3600000).toISOString().slice(0,10);
+        if(!holiday && isClosedBangkok(payload.orderDate,whenVal==='scheduled'?orderTime:null)){
+          const ok=confirm(ruOrEn('Сейчас или в выбранное время кафе закрыто. Менеджер свяжется с вами в рабочее время. Перейти к оплате?',
+            'The café is closed now or at the selected time. The manager will contact you during business hours. Proceed to payment?'));
+          if(!ok) return;
+        }
+        await limen.start(payload);
       } else {
         await finalizeOrderSend(payload);
       }

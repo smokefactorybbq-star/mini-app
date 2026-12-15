@@ -2,6 +2,7 @@ const crypto = require("crypto");
 const express = require("express");
 const path = require("path");
 const { Pool } = require("pg");
+const { createPayments } = require("./limen-payments");
 
 console.log("server.js loaded");
 
@@ -50,6 +51,9 @@ pool.on("error", (error) => {
     error
   );
 });
+
+const limen = createPayments(pool, cashbackBySpend);
+let paymentTimer;
 
 app.disable("x-powered-by");
 
@@ -1395,6 +1399,8 @@ app.post(
 /*
  * Открытие Mini App.
  */
+app.post("/api/payments/limenthai", miniAppAuth, limen.handler);
+
 app.post(
   "/api/bootstrap",
   miniAppAuth,
@@ -1461,6 +1467,7 @@ app.post(
 
       return res.json({
         ok: true,
+        limenEnabled: limen.available(),
         ...data
       });
 
@@ -2580,6 +2587,10 @@ async function startServer() {
     );
 
     await ensureSchema();
+    await limen.ensureSchema();
+    paymentTimer = setInterval(limen.reconcile, 15000);
+    paymentTimer.unref();
+    void limen.reconcile();
 
     console.log(
       "Database connected, schema ready"
@@ -2627,6 +2638,7 @@ async function shutdown(signal) {
   );
 
   try {
+    clearInterval(paymentTimer);
     if (server) {
       await new Promise(
         (resolve) => {
