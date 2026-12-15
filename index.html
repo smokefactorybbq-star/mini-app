@@ -1466,9 +1466,6 @@
       const extra = delivery && hasHolidayItems() ? NY_DELIVERY_SURCHARGE : 0;
       const note = document.getElementById('ny-delivery-fee');
       note.hidden = !extra;
-      if(extra) note.textContent = ruOrEn(
-        'Новогоднее меню · в тариф уже включено +' + extra + ' ฿ за заказ',
-        'New Year’s menu · rates include an extra ' + extra + ' ฿ per order');
       // Render from base fees every time, including when the last holiday item is removed.
       for(const option of districtSelect.options){
         if(!option.value) continue;
