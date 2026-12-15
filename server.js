@@ -966,6 +966,8 @@ async function getAccountData(
         SELECT
           o.id,
           o.created_at,
+          to_char(o.order_date, 'YYYY-MM-DD') AS order_date,
+          o.order_time,
           o.total,
           o.items_total,
           o.delivery_fee,

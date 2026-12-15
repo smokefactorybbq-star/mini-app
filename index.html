@@ -299,10 +299,6 @@
     .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:7px}
     .hero-cta{background:#9d4240;color:white;font-weight:750;border:0;padding:12px 18px;border-radius:10px;cursor:pointer;min-height:44px}
     .hero-secondary{color:#f3e8db;font-size:14px;text-decoration:none;border-bottom:1px solid #95766a;padding:9px 0;font-weight:650}
-    .hero-food{position:relative;min-width:0;background:#292624;overflow:hidden}
-    .hero-food img{width:100%;height:100%;display:block;object-fit:cover;position:absolute;inset:0;object-position:center 54%}
-    .hero-food:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#22201e 0%,transparent 25%)}
-    .hero-food-label{position:absolute;right:20px;bottom:18px;z-index:2;background:rgba(22,21,20,.85);color:#fff;padding:9px 14px;border-radius:9px;backdrop-filter:blur(6px);font-size:13px;font-weight:700}
     .loyalty-register-note{margin:12px 0 0;max-width:none;background:#ede9e2;border:1px solid #e2dacf;border-radius:10px;padding:10px 15px;color:#514939;font-size:13px;font-weight:500;line-height:1.4}
     .cat-strip-wrap{top:var(--header-h);background:rgba(247,246,243,.98);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
     .cat-strip{padding:12px 24px;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;align-items:center;justify-content:space-between}
@@ -340,14 +336,13 @@
     .modal-content{border-radius:20px;background:#fff}.modal-header{padding:16px 20px}.modal-header strong{font-size:19px}.modal-body{padding:18px 20px}.modal-footer{padding:14px 20px}.btn-primary{background:#8b3734;font-weight:700}.btn{min-height:40px}.telegram-login-box{background:#faf9f7}.history-card,.loyalty-box{border-radius:14px}
     @media(max-width:1160px){.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cat-strip{justify-content:flex-start}.cat-btn{flex:0 0 auto;min-width:120px}.hero-text{margin-right:0}}
     @media(max-width:950px){.page-layout{grid-template-columns:minmax(0,1fr)}.cart-container{position:relative;top:auto;max-height:none;overflow:visible}.cart-header{position:static}.menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.header-actions{gap:7px}.hero-copy{padding:26px 28px}.hero-text{font-size:12px}.welcome-section{padding-top:14px}}
-    @media(max-width:768px){:root{--header-h:64px}.header-sticky{position:relative;top:auto;height:auto;min-height:64px}.header-inner{padding:7px 13px;gap:8px}.logo-img{width:80px;height:47px}.header-actions{gap:7px;flex-wrap:wrap;justify-content:flex-end}.hero-text{font-size:11px;display:none}.lang-toggle,.account-trigger{height:36px;padding:0 9px;font-size:12px}.hero-shell{padding:12px 12px 10px}.hero-panel{grid-template-columns:1fr;min-height:265px;border-radius:18px}.hero-food{position:absolute;inset:0;z-index:0}.hero-food:after{background:linear-gradient(90deg,rgba(25,21,20,.96) 0%,rgba(25,21,20,.76) 52%,rgba(25,21,20,.15) 100%)}.hero-food img{object-position:70% center}.hero-copy{padding:22px 19px;max-width:85%;gap:10px}.hero-copy h1{font-size:34px;max-width:330px}.hero-copy p{font-size:14px;line-height:1.5}.eyebrow{font-size:11px}.hero-cta{padding:10px 14px;font-size:14px}.hero-secondary{font-size:12px}.hero-food-label{font-size:11px;padding:6px 9px;right:9px;bottom:9px}.loyalty-register-note{font-size:12px;margin:9px 0 0;padding:9px 11px}.cat-strip-wrap{position:sticky;top:0}.cat-strip{padding:8px 12px;gap:7px}.cat-btn{height:49px;min-width:106px;padding:5px 8px;gap:6px;border-radius:10px}.cat-btn .cat-img{width:34px;height:34px;flex-basis:34px}.cat-btn .cat-name{font-size:12px}.welcome-section{padding:12px 13px 0;font-size:13px}.page-layout{padding:6px 12px calc(var(--mobile-bar-h) + env(safe-area-inset-bottom,0) + 18px);gap:17px}.menu-toolbar{margin:9px 0 6px;align-items:center}.menu-toolbar h2{font-size:23px}.menu-toolbar p{font-size:12px}.cat-title{font-size:20px;margin:17px 0 9px;scroll-margin-top:72px}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.menu-card{border-radius:13px}.menu-card>img{aspect-ratio:1.12}.card-body{padding:10px;gap:7px}.card-title{font-size:15px;line-height:1.25}.card-desc{font-size:13px;line-height:1.36}.card-footer{gap:5px}.card-price{font-size:17px}.add-btn{font-size:12px;padding:8px;min-height:38px}.size-label{font-size:12px}.cart-container{margin-top:0;scroll-margin-top:73px}.cart-body{padding:13px}.mobile-progress{height:var(--mobile-bar-h);padding:10px 12px calc(env(safe-area-inset-bottom,0) + 8px);gap:12px;box-shadow:0 -6px 22px #2e211015;background:#fff;border-top:1px solid var(--border)}.mobile-cart-btn{width:auto;flex:1;height:48px;border:0;background:#8b3734;color:#fff;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:760}.mobile-cart-btn svg{stroke:white}.mobile-cart-btn svg path,.mobile-cart-btn svg circle{stroke:white;fill:none}.mobile-range-wrap{flex:0 0 auto;min-width:105px;display:block}.mobile-range{display:none}.mobile-labels{display:block;color:#5d5852;font-size:12px}.mobile-labels b{display:block;font-size:21px;color:#21201e;line-height:1.15}.mobile-home{display:none}.account-modal-content{width:100vw;height:100dvh;border-radius:0}.modal-backdrop:not(#account-modal) .modal-content{width:calc(100vw - 16px)}.qr-pay-paid{background:#8b3734}}
+    @media(max-width:768px){:root{--header-h:64px}.header-sticky{position:relative;top:auto;height:auto;min-height:64px}.header-inner{padding:7px 13px;gap:8px}.logo-img{width:80px;height:47px}.header-actions{gap:7px;flex-wrap:wrap;justify-content:flex-end}.hero-text{font-size:11px;display:none}.lang-toggle,.account-trigger{height:36px;padding:0 9px;font-size:12px}.hero-shell{padding:12px 12px 10px}.hero-panel{grid-template-columns:1fr;min-height:265px;border-radius:18px}.hero-copy{padding:22px 19px;max-width:85%;gap:10px}.hero-copy h1{font-size:34px;max-width:330px}.hero-copy p{font-size:14px;line-height:1.5}.eyebrow{font-size:11px}.hero-cta{padding:10px 14px;font-size:14px}.hero-secondary{font-size:12px}.loyalty-register-note{font-size:12px;margin:9px 0 0;padding:9px 11px}.cat-strip-wrap{position:sticky;top:0}.cat-strip{padding:8px 12px;gap:7px}.cat-btn{height:49px;min-width:106px;padding:5px 8px;gap:6px;border-radius:10px}.cat-btn .cat-img{width:34px;height:34px;flex-basis:34px}.cat-btn .cat-name{font-size:12px}.welcome-section{padding:12px 13px 0;font-size:13px}.page-layout{padding:6px 12px calc(var(--mobile-bar-h) + env(safe-area-inset-bottom,0) + 18px);gap:17px}.menu-toolbar{margin:9px 0 6px;align-items:center}.menu-toolbar h2{font-size:23px}.menu-toolbar p{font-size:12px}.cat-title{font-size:20px;margin:17px 0 9px;scroll-margin-top:72px}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.menu-card{border-radius:13px}.menu-card>img{aspect-ratio:1.12}.card-body{padding:10px;gap:7px}.card-title{font-size:15px;line-height:1.25}.card-desc{font-size:13px;line-height:1.36}.card-footer{gap:5px}.card-price{font-size:17px}.add-btn{font-size:12px;padding:8px;min-height:38px}.size-label{font-size:12px}.cart-container{margin-top:0;scroll-margin-top:73px}.cart-body{padding:13px}.mobile-progress{height:var(--mobile-bar-h);padding:10px 12px calc(env(safe-area-inset-bottom,0) + 8px);gap:12px;box-shadow:0 -6px 22px #2e211015;background:#fff;border-top:1px solid var(--border)}.mobile-cart-btn{width:auto;flex:1;height:48px;border:0;background:#8b3734;color:#fff;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:760}.mobile-cart-btn svg{stroke:white}.mobile-cart-btn svg path,.mobile-cart-btn svg circle{stroke:white;fill:none}.mobile-range-wrap{flex:0 0 auto;min-width:105px;display:block}.mobile-range{display:none}.mobile-labels{display:block;color:#5d5852;font-size:12px}.mobile-labels b{display:block;font-size:21px;color:#21201e;line-height:1.15}.mobile-home{display:none}.account-modal-content{width:100vw;height:100dvh;border-radius:0}.modal-backdrop:not(#account-modal) .modal-content{width:calc(100vw - 16px)}.qr-pay-paid{background:#8b3734}}
     @media(max-width:370px){.hero-copy{max-width:95%}.hero-copy h1{font-size:29px}.menu-grid{grid-template-columns:1fr}.menu-card{display:grid;grid-template-columns:120px minmax(0,1fr)}.menu-card>img{height:100%;aspect-ratio:auto}.card-body{min-height:145px}.card-title{font-size:16px}.card-footer{justify-content:space-between}.add-btn{font-size:13px}}
     .menu-search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);padding:8px 11px;border-radius:11px;min-width:0;width:min(230px,44%);color:var(--muted)}.menu-search span{font-size:21px;line-height:1}.menu-search input{border:0;background:transparent;min-width:0;width:100%;font-size:14px;outline:none;color:var(--text);padding:3px 0}.menu-search:focus-within{border-color:#aa6c62}.menu-search-empty{color:var(--muted);padding:20px 0}.menu-section[hidden],.menu-card[hidden]{display:none!important}.mobile-count{border-radius:999px;padding:2px 7px;background:#fff2;font-size:13px;min-width:20px}.hero-hours{display:none;color:#e1c6b9;font-size:12px;font-weight:650}
     @media(max-width:768px){.hero-hours{display:block}.menu-search{width:44%;padding:7px 8px}.menu-search input{font-size:16px!important}.menu-search span{font-size:18px}.card-desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.card-desc.expanded{display:block;overflow:visible}.card-desc-toggle{font-size:12px;color:#8b3734;background:none;border:0;text-align:left;padding:0;font-weight:650;cursor:pointer;align-self:flex-start}}
     @media(min-width:769px){.card-desc-toggle{display:none}}
     @supports(overflow:clip){html,body{overflow-x:clip}}
-    /* Premium BBQ direction — editorial typography, tactile round controls,
-       and the real brand mark blended into the actual ribs photograph. */
+    /* Premium BBQ */
     :root{--accent:#953e37;--bg:#f6f4ef;--text:#231f1b;--border:#dfd9cf;--muted:#777067;--header-h:84px}
     .header-sticky{background:#fdfbf7;border-bottom:1px solid #e4ded4}.header-inner{padding:10px 24px}
     .logo-wrap{border:0;background:transparent;color:#22201d;padding:0;gap:10px;text-align:left;cursor:pointer}
@@ -362,16 +357,11 @@
     .hero-copy{padding:40px clamp(26px,4vw,58px);gap:18px;background:radial-gradient(ellipse at 0 100%,#503127 0,transparent 58%),#211d1a;align-self:stretch}
     .hero-copy .eyebrow{letter-spacing:.22em;font-weight:700;color:#d6a18c}.hero-copy h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(37px,4.65vw,66px);letter-spacing:-.055em;line-height:1.02;color:#fff5e7;text-wrap:balance}.hero-copy p{font-size:16px;line-height:1.62;color:#dad0c5;max-width:400px}
     .hero-actions{margin-top:6px;gap:19px}.hero-cta{background:#9d443a;border-radius:999px;padding:13px 24px;font-size:15px;font-weight:750;border:1px solid #bd6653;box-shadow:0 4px 18px rgba(157,68,58,.22)}.hero-cta:hover{background:#ad5044}.hero-secondary{color:#f5e9db;border-bottom-color:#a97b6a;font-size:14px}
-    .hero-food{position:relative;inset:auto;aspect-ratio:5/4;align-self:center;overflow:hidden;isolation:isolate;background:#36312e}.hero-food:after{background:linear-gradient(90deg,#211d1a80 0%,transparent 19%);z-index:1;pointer-events:none}
-    .hero-food .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;filter:saturate(.91) contrast(1.045)}
-    .hero-food .brand-stamp{position:absolute;inset:auto;left:67%;top:56%;width:28%;height:auto;aspect-ratio:1080/736;object-fit:contain;transform:translate(-50%,-50%) rotate(37deg) skewY(-3deg);transform-origin:center;z-index:2;pointer-events:none;mix-blend-mode:multiply;filter:grayscale(1) contrast(2.4) brightness(1.18);opacity:.96}
-    .hero-food .brand-stamp-highlight{mix-blend-mode:screen;filter:grayscale(1) invert(1) contrast(2.4);transform:translate(calc(-50% + 1px),calc(-50% + 1px)) rotate(37deg) skewY(-3deg);opacity:.15;z-index:1}
-    .hero-food-label{z-index:3;background:#251d19c9;border-radius:999px;border:1px solid #d8bfa650;font-size:11px;letter-spacing:.08em;text-transform:uppercase;right:16px;bottom:16px;padding:8px 12px;font-weight:700}
     .loyalty-register-note{border-radius:999px;background:#f0eae1;color:#64564a;border-color:#e4dbce;padding:11px 17px;font-size:13px}
     .cat-strip-wrap{background:#f6f4effa}.cat-strip{gap:9px;padding-block:12px}.cat-btn{min-width:126px;height:56px;padding:5px 12px 5px 6px;border-radius:999px;background:#fdfbf7;border-color:#ddd4c8}.cat-btn .cat-img{width:42px;height:42px;border-radius:50%;flex-basis:42px}.cat-btn .cat-name{font-size:13px;letter-spacing:-.01em}.cat-btn:hover,.cat-btn.active{background:#292421;border-color:#292421}.cat-btn:hover .cat-name,.cat-btn.active .cat-name{color:#fff}
     .welcome-section{color:#6d6257}.menu-toolbar h2,.cat-title{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.045em}.menu-toolbar h2{font-size:33px}.cat-title{font-size:27px}.menu-search{border-radius:999px}.menu-card{border-radius:20px;border-color:#e4ddd2;box-shadow:0 3px 18px #362b1710}.menu-card>img{aspect-ratio:1.21}.card-body{padding:15px;gap:9px}.card-title{font-size:17px;font-weight:720}.card-price{font-size:22px;font-weight:800}.add-btn{border-radius:999px;background:#953e37;min-height:42px;padding:10px 13px}.cart-container{border-radius:24px;box-shadow:0 12px 30px #362b1710}.cart-header{background:#24211e;color:#fff;border-color:#24211e;border-radius:23px 23px 0 0}.cart-pill{background:#f2e6d7;color:#45392e}.cart-empty{background:#f9f6ef}.checkout-btn{border-radius:999px;background:#953e37}.qty-controls{border-radius:999px}.mobile-cart-btn{border-radius:999px;background:#953e37}
-    @media(max-width:950px){.hero-copy{padding:30px 28px;gap:12px}.hero-copy h1{font-size:43px}.hero-copy p{font-size:15px}.hero-food{aspect-ratio:5/4}.hero-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero-actions{gap:13px}.cat-btn{flex:0 0 auto}}
-    @media(max-width:768px){:root{--header-h:72px}.header-inner{padding:9px 13px;gap:8px}.brand-emblem{width:37px;height:37px;flex-basis:37px}.brand-emblem svg{width:21px;height:21px}.brand-wordmark b{font-size:17px}.brand-wordmark small{font-size:9px;letter-spacing:.12em}.logo-wrap{gap:7px}.header-actions{gap:8px;flex-wrap:nowrap}.round-control,.account-trigger.round-control,.lang-toggle.round-control{width:44px;height:44px;min-width:44px;flex-basis:44px}.round-control svg{width:21px;height:21px}.hero-shell{padding:11px 12px 9px}.hero-panel{grid-template-columns:1fr;border-radius:19px}.hero-food{grid-row:1;position:relative;inset:auto;aspect-ratio:5/4;align-self:auto;z-index:0}.hero-food:after{background:linear-gradient(0deg,#211d1a55 0%,transparent 24%)}.hero-copy{grid-row:2;padding:19px 20px 23px;max-width:none;gap:9px}.hero-copy h1{font-size:35px;max-width:100%}.hero-copy p{font-size:14px;line-height:1.45}.hero-copy .eyebrow{font-size:10px}.hero-cta{padding:10px 16px;min-height:42px;font-size:14px}.hero-actions{gap:13px;margin-top:3px}.hero-secondary{font-size:12px}.hero-food-label{right:12px;bottom:12px}.loyalty-register-note{border-radius:12px;padding:9px 12px;font-size:12px}.cat-strip{padding:8px 12px;gap:7px}.cat-btn{height:48px;min-width:103px;padding:5px 10px 5px 5px;gap:7px}.cat-btn .cat-img{width:36px;height:36px;flex-basis:36px}.cat-btn .cat-name{font-size:12px}.menu-toolbar h2{font-size:27px}.cat-title{font-size:23px}.menu-card{border-radius:15px}.card-body{padding:10px;gap:7px}.card-title{font-size:15px}.card-price{font-size:18px}.add-btn{min-height:38px;font-size:12px;padding:8px 9px}.cart-header{border-radius:23px 23px 0 0}.menu-grid{gap:10px}}
+    @media(max-width:950px){.hero-copy{padding:30px 28px;gap:12px}.hero-copy h1{font-size:43px}.hero-copy p{font-size:15px}.hero-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero-actions{gap:13px}.cat-btn{flex:0 0 auto}}
+    @media(max-width:768px){:root{--header-h:72px}.header-inner{padding:9px 13px;gap:8px}.brand-emblem{width:37px;height:37px;flex-basis:37px}.brand-emblem svg{width:21px;height:21px}.brand-wordmark b{font-size:17px}.brand-wordmark small{font-size:9px;letter-spacing:.12em}.logo-wrap{gap:7px}.header-actions{gap:8px;flex-wrap:nowrap}.round-control,.account-trigger.round-control,.lang-toggle.round-control{width:44px;height:44px;min-width:44px;flex-basis:44px}.round-control svg{width:21px;height:21px}.hero-shell{padding:11px 12px 9px}.hero-panel{grid-template-columns:1fr;border-radius:19px}.hero-copy{grid-row:2;padding:19px 20px 23px;max-width:none;gap:9px}.hero-copy h1{font-size:35px;max-width:100%}.hero-copy p{font-size:14px;line-height:1.45}.hero-copy .eyebrow{font-size:10px}.hero-cta{padding:10px 16px;min-height:42px;font-size:14px}.hero-actions{gap:13px;margin-top:3px}.hero-secondary{font-size:12px}.loyalty-register-note{border-radius:12px;padding:9px 12px;font-size:12px}.cat-strip{padding:8px 12px;gap:7px}.cat-btn{height:48px;min-width:103px;padding:5px 10px 5px 5px;gap:7px}.cat-btn .cat-img{width:36px;height:36px;flex-basis:36px}.cat-btn .cat-name{font-size:12px}.menu-toolbar h2{font-size:27px}.cat-title{font-size:23px}.menu-card{border-radius:15px}.card-body{padding:10px;gap:7px}.card-title{font-size:15px}.card-price{font-size:18px}.add-btn{min-height:38px;font-size:12px;padding:8px 9px}.cart-header{border-radius:23px 23px 0 0}.menu-grid{gap:10px}}
     @media(max-width:370px){.brand-wordmark b{font-size:15px}.brand-emblem{width:32px;height:32px;flex-basis:32px}.hero-copy h1{font-size:31px}.card-footer{gap:6px}.card-price{font-size:18px}.menu-card>img{height:100%;aspect-ratio:auto}}
     .header-brand-logo{width:94px;height:62px;object-fit:contain;display:block;flex:0 0 auto;mix-blend-mode:multiply}
     .hero-secondary.mealpoint-quick{display:inline-flex;align-items:center;gap:9px;background:#fff;border:0;border-radius:999px;color:#282420;padding:8px 13px;text-decoration:none;min-height:44px}.mealpoint-quick img{width:79px;height:28px;object-fit:contain}.mealpoint-quick span{font-size:12px;font-weight:700;white-space:nowrap}
@@ -392,7 +382,105 @@
     .dish-photo-frame img{display:block;width:min(88vw,860px);height:min(70dvh,700px);max-width:100%;max-height:calc(100dvh - 130px);object-fit:contain;background:#f6f4ef}
     .dish-photo-caption{font-size:clamp(16px,2vw,22px);font-weight:750;text-align:center;margin:0;padding:16px 20px;max-width:100%;overflow-wrap:anywhere}
     .dish-photo-close{position:absolute;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:#24211e;color:white;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 2px 12px #0004}
+    /* Полные афиши 4:5 без обрезки заголовков и блюд. */
+    .hero-panel{grid-template-columns:minmax(0,1fr) 38%}
+    #holiday-hero{position:relative;display:block;min-width:0;width:100%;padding:0;border:0;background:#f6e9d8;cursor:pointer;align-self:center}
+    #holiday-hero img,.ny-poster img{display:block;width:100%;height:auto;aspect-ratio:1638/2048;object-fit:contain}
+    #holiday-hero span{position:absolute;bottom:3%;right:4%;border-radius:30px;background:#29211eee;color:white;padding:9px 15px;font-size:13px;font-weight:700;box-shadow:0 3px 8px #24190b20}
+    #holiday-hero:hover span{background:#86372e}
+    #holiday-hero:focus-visible,.ny-poster:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+    .cat-btn.cat-holiday{min-width:165px;background:#f9eade;border-color:#c99572}
+    .cat-btn.cat-holiday:is(:hover,.active){background:#873b31;border-color:#873b31}
+    .cat-holiday .cat-img{object-position:50% 85%}
+    .ny-heading{scroll-margin-top:calc(var(--header-h) + 92px)}
+    .ny-heading:focus{outline:none}
+    .ny-poster{background:#f5eada;border:0;width:100%;display:block;padding:0;cursor:zoom-in}
+    .ny-card:hover .ny-poster img{transform:none}
+    .ny-card .card-body{gap:8px}
+    .ny-card .card-title{overflow-wrap:break-word;text-wrap:balance}
+    .ny-weight{font-size:13px;color:#855f25;font-weight:720}
+    .ny-desc{font-size:14px;color:#5b524b;line-height:1.45}
+    .ny-contents{cursor:pointer;color:#893931;font-size:14px;font-weight:700;min-height:36px;align-self:flex-start;background:none;border:0;padding:0}
+    .ny-contents:after{content:"  ›";font-size:18px;line-height:1}
+    .ny-dialog{margin:auto;padding:0;border:none;max-width:none;max-height:85vh;max-height:85dvh;width:min(540px,calc(100vw - 28px));background:#fff;color:var(--text);border-radius:20px;box-shadow:0 15px 60px #0003;overflow:hidden}
+    .ny-dialog[open]{display:flex;flex-direction:column}
+    .ny-dialog::backdrop{background:rgba(30,22,15,.64)}
+    .ny-modal-head,.ny-modal-foot{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;background:#fcf9f4}
+    .ny-modal-head{border-bottom:1px solid var(--border)}
+    .ny-modal-head h3{margin:0;font:700 22px/1.14 Georgia,serif;letter-spacing:-.025em}
+    .ny-close{border:1px solid var(--border);background:white;color:var(--text);width:40px;height:40px;flex-shrink:0;font-size:24px;border-radius:50%;line-height:1;cursor:pointer}
+    .ny-modal-foot{border-top:1px solid var(--border)}
+    .ny-modal-foot .add-btn{font-size:14px;padding:10px 15px;min-height:44px}
+    .ny-dialog ul{margin:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 20px 12px 36px;font-size:15px;line-height:1.45;color:#423a34}
+    .ny-dialog li{padding:5px 0}
+    .ny-dialog li::marker{color:#a87532}
+    .ny-card .card-footer{padding-top:6px;flex-wrap:wrap}
+    .ny-choices{display:grid;gap:3px}
+    .ny-choice{background:#fbf8f4;border:1px solid #ebe1d5;border-radius:9px;color:#2d241e;min-height:38px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:2px;padding:5px 9px;font-size:14px;font-weight:650}
+    .ny-choice span:last-child{color:#893931;white-space:nowrap}
+    .ny-choice:hover,.ny-choice:focus-visible{background:#f9ece2;border-color:#c99572}
+    .ny-offer{color:#675338;font-size:13px;line-height:1.35}
+    .ny-all{width:100%;margin-top:auto}
+    #holiday-discount{color:#2f6748;font-weight:700}
+    #holiday-discount[hidden]{display:none}
+    .totals-section :is(#delivery-cost-row,#dishes-total-row,#discount-row){justify-content:flex-start;gap:4px}
+    .totals-section :is(#delivery-fee,#items-total,#discount-amount){margin-left:auto}
+    @media(max-width:950px) and (min-width:769px){
+      .hero-panel{grid-template-columns:minmax(0,1fr) 43%}
+    }
+    @media(max-width:768px){
+      .hero-panel{grid-template-columns:minmax(0,1fr)}
+      #holiday-hero{grid-row:1}
+      .ny-heading{scroll-margin-top:74px}
+      .ny-card .card-body{gap:6px}
+      .ny-desc,.ny-contents{font-size:13px}
+      .ny-weight,.ny-offer{font-size:12px}
+      .ny-choice{font-size:13px;padding:6px}
+    }
+    @media(min-width:371px) and (max-width:465px){
+      .ny-card .card-footer{flex-direction:column;align-items:stretch}
+      .ny-card .card-price{text-align:center}
+    }
+    @media(max-width:370px){
+      .ny-card{display:flex}
+      .ny-poster img{width:min(100%,230px);margin:auto}
+      .ny-card .card-body{padding:14px}
+    }
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+    /* Новогоднее меню и предзаказ */
+    .ny-notice{font-size:15px;line-height:1.45;color:#432f21;background:#fff7e9;border-left:3px solid #ba843b;border-radius:0 13px 13px 0;padding:13px 16px;margin:0 0 16px;overflow-wrap:anywhere}
+    .ny-notice strong{display:block;color:#85352c;font-size:1.06em;font-weight:780;text-wrap:balance}
+    .ny-notice small{display:block;font-size:14px;margin-top:5px}
+    .ny-manager{display:inline-flex;gap:5px;align-items:center;vertical-align:baseline;white-space:nowrap;text-decoration:none;font-weight:700;padding:3px 9px 4px;font-size:inherit;border-radius:16px;background:#893931;color:white}
+    .ny-manager:before{content:"";width:13px;height:12px;background:currentColor;clip-path:polygon(0 44%,100% 0,80% 100%,43% 71%,75% 28%,29% 61%)}
+    .ny-manager:is(:focus-visible,:hover){text-decoration:underline}
+    .hero-copy .ny-notice{background:#fff3db0d;border-color:#d8ac69;color:#fff5e7;margin:0;max-width:550px}
+    .hero-copy .ny-notice strong{color:#ffda98}
+    .hero-copy .ny-notice small{color:#f2e1d3}
+    .hero-copy .ny-manager{background:#f4d6a2;color:#442a1f}
+    @media(max-width:768px){
+      .hero-copy .ny-notice{order:-1;margin:0 0 8px}
+      .ny-notice{padding:10px 12px;font-size:14px}
+      .ny-notice small{font-size:13px}
+    }
+    #ny-schedule[hidden],#open-time[hidden],#ny-confirm[hidden]{display:none!important}
+    #ny-schedule{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;border:1px solid #debe95;padding:12px;border-radius:14px;background:#fff8ee;color:#482c21;scroll-margin-top:160px}
+    .ny-calendar{min-width:0;border:0;padding:0;margin:0}
+    #ny-legend,#ny-time-label{display:block;padding:0;margin:0 0 7px;font-size:14px;font-weight:730}
+    .ny-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    .ny-days label{position:relative;cursor:pointer}
+    .ny-days input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+    .ny-days span{display:block;border:1px solid #d8c2a7;border-radius:11px;text-align:center;padding:12px 2px;background:white;font-size:14px;font-weight:700}
+    .ny-days input:checked+span{background:#893931;color:white;border-color:#893931}
+    .ny-days input:focus-visible+span{outline:3px solid #bd7d35;outline-offset:1px}
+    .ny-days input:disabled+span{opacity:.55;text-decoration:line-through}
+    #ny-schedule .input{font:inherit;font-size:16px;min-height:44px;padding:10px;border:1px solid #d8c2a7;border-radius:10px;background:white;color:#342a24;max-width:100%}
+    #ny-time{font-variant-numeric:tabular-nums}
+    #ny-time:disabled{color:#6d6258;opacity:1;background:#faf6f1}
+    #ny-comment{resize:vertical}
+    .ny-info{font-size:13px;color:#684b34;line-height:1.45}
+    #ny-confirm,.ny-history{color:#88352d;font-size:15px;font-weight:700;line-height:1.35}
+    .ny-history{margin-top:5px;font-size:13px}
   </style>
 </head>
 
@@ -419,9 +507,13 @@
         <h1 id="hero-heading">Русская кухня.<br>Американский смокер.</h1>
         <p id="hero-intro">Любимые домашние блюда и мясо из американского смокера. Закажите доставку или самовывоз.</p>
         <span class="hero-hours" id="hero-hours">10:00–22:00 · ПН–СБ</span>
+        <div class="ny-notice" id="ny-announcement"></div>
         <div class="hero-actions"><button type="button" class="hero-cta" id="hero-menu">Смотреть меню</button><a class="hero-secondary mealpoint-quick" href="https://meal-point.com" target="_blank" rel="noopener" id="hero-subscription" aria-label="MealPoint — обеды по подписке"><img src="/images/mealpoint-logo.png" alt="MealPoint"></a></div>
       </div>
-      <div class="hero-food"><img class="hero-photo" src="/images/Rebra BBQ.jpeg" alt="Рёбра BBQ Smoke Factory"><img class="brand-stamp brand-stamp-highlight" src="/images/logo.jpg" alt="" aria-hidden="true"><img class="brand-stamp" src="/images/logo.jpg" alt="Smoke Factory BBQ — фирменное клеймо"><span class="hero-food-label" id="hero-food-label">BBQ · Low &amp; slow</span></div>
+      <button id="holiday-hero" type="button" disabled>
+        <img src="/images/ny-menu.webp" width="1638" height="2048" fetchpriority="high" alt="Новогоднее меню 2027">
+        <span>Выбрать блюда ↓</span>
+      </button>
     </div>
     <div class="loyalty-register-note" id="loyalty-register-note">Зарегистрируйтесь в личном кабинете, чтобы участвовать в программе лояльности и получать бонусные баты.</div>
   </section>
@@ -453,6 +545,22 @@
           <button class="fulfillment-btn active" id="fulfillment-delivery" type="button">🚚 Доставка</button>
           <button class="fulfillment-btn" id="fulfillment-pickup" type="button">🥡 Самовывоз</button>
         </div>
+
+        <section id="ny-schedule" aria-labelledby="ny-legend" hidden>
+          <fieldset class="ny-calendar">
+            <legend id="ny-legend"></legend>
+            <div class="ny-days">
+              <label><input type="radio" name="ny-date" value="2026-12-30" required><span>30 декабря</span></label>
+              <label><input type="radio" name="ny-date" value="2026-12-31" required><span>31 декабря</span></label>
+            </div>
+          </fieldset>
+          <div>
+            <label id="ny-time-label" for="ny-time"></label>
+            <select class="input" id="ny-time" required disabled><option value="" disabled selected></option></select>
+          </div>
+          <div class="ny-info" id="ny-help"></div>
+          <textarea class="input" id="ny-comment" rows="2"></textarea>
+        </section>
 
         <div class="checkout-fields">
           <div class="input-row">
@@ -520,6 +628,8 @@
           <div class="summary-text" id="dishes-total-row">
             Dishes total: <span id="items-total">0</span> ฿
           </div>
+
+          <div class="summary-text" id="holiday-discount" hidden></div>
 
           <div class="summary-text" id="discount-row" style="display:none;">
             Discount: −<span id="discount-amount">0</span> ฿
@@ -634,6 +744,7 @@
       </div>
       <div class="modal-body qr-pay-card">
         <img class="qr-pay-img" id="payment-qr-image" src="/images/promptpay-qr.jpg" alt="PromptPay QR" />
+        <div id="ny-confirm" hidden></div>
         <div class="qr-pay-total" id="payment-qr-total">К оплате: 0 ฿</div>
         <div class="qr-pay-note" id="payment-qr-note">После оплаты, пришлите пожалуйста чек</div>
         <button class="qr-pay-paid" id="payment-paid" type="button">Я оплатил!</button>
@@ -806,6 +917,94 @@
 
     /* ==== Categories ==== */
     const CATEGORIES = {
+      "Новогоднее меню 2027": [
+        {
+          "name": "Новогодний сет «Москва»",
+          "img": "/images/ny-moscow.webp",
+          "price": 2300,
+          "weight": 2400,
+          "desc": "Запечённая курица, фаршированная апельсинами и розмарином, с запечённым картофелем и грибами\nРазносолы — солёные помидоры, бочковой огурец, квашеная капуста, капуста пелюстка, сало, горчица и хлеб\nЯйца, фаршированные муссом из крабовых палочек и малосольного лосося, с икрой тобико\nСлабосолёный лосось\nХолодец из свиной рульки\nТарталетки с копчёной курицей, грибами, сыром и чесноком\nБутерброды с сельдью, отварным картофелем, горчицей и луком на тёмном хлебе",
+          "nameEn": "Moscow · New Year’s set",
+          "descEn": "Roast chicken stuffed with oranges and rosemary, served with roasted potatoes and mushrooms\nPickled tomatoes, barrel pickles, sauerkraut, beet-pickled cabbage, cured pork fat, mustard and bread\nEggs stuffed with crab stick and lightly salted salmon mousse, topped with tobiko\nLightly salted salmon\nPork knuckle aspic\nSmoked chicken tartlets with mushrooms, cheese and garlic\nHerring on dark bread with boiled potatoes, mustard and onion",
+          "summary": "Курица с апельсинами и розмарином, разносолы, холодец и праздничные закуски.",
+          "summaryEn": "Roast chicken with oranges and rosemary, pickles, pork aspic and festive starters."
+        },
+        {
+          "name": "Новогодний сет «Париж»",
+          "img": "/images/ny-paris.webp",
+          "price": 2500,
+          "weight": 1500,
+          "desc": "Утиные ножки конфи — 2 шт.\nУтиное магре (грудка) с брусничным соусом\nРататуй\nКартофельный гратен\nПаштет из куриной печени\nПаштет из куриного филе с миндалём\nМидии в чесночном соусе с белым вином\nГриссини — 70 г\nКонфеты из шампанского с виноградом",
+          "nameEn": "Paris · New Year’s set",
+          "descEn": "Duck leg confit — 2 pieces\nDuck magret (breast) with lingonberry sauce\nRatatouille\nPotato gratin\nChicken liver pâté\nChicken breast pâté with almonds\nMussels in a garlic and white wine sauce\nGrissini — 70 g\nChampagne and grape sweets",
+          "summary": "Утиные ножки конфи и магре с брусничным соусом, гратен, паштеты и мидии.",
+          "summaryEn": "Duck confit, duck breast with lingonberry sauce, gratin, pâtés and mussels."
+        },
+        {
+          "name": "Новогодний сет «Тбилиси»",
+          "img": "/images/ny-tbilisi.webp",
+          "price": 2500,
+          "weight": 1700,
+          "desc": "Шашлык из свинины\nШашлык из куриного бедра\nШашлык из куриных крыльев\nКебаб из свинины и говядины\nОвощи на гриле\nХычины с картофелем и сыром — 2 шт.\nАджапсандал — закуска из тушёных овощей\nТоматы по-грузински с луком, кинзой и соусом из печёных перцев\nСвёкла по-грузински\nМаринованный лук\nТри соуса — дзадзики, аджика и шашлычный",
+          "nameEn": "Tbilisi · New Year’s set",
+          "descEn": "Pork shashlik\nChicken thigh shashlik\nChicken wing shashlik\nPork and beef kebab\nGrilled vegetables\nKhychin flatbreads filled with potatoes and cheese — 2 pieces\nAjapsandali — a stewed vegetable starter\nGeorgian-style tomatoes with onion, coriander and roasted pepper sauce\nGeorgian-style beetroot\nPickled onions\nThree sauces — tzatziki, adjika and shashlik sauce",
+          "summary": "Три вида шашлыка, кебаб, хычины с картофелем и сыром, овощи и три соуса.",
+          "summaryEn": "Three kinds of shashlik, kebab, potato and cheese flatbreads, vegetables and three sauces."
+        },
+        {
+          "name": "Новогодний сет «Буэнос-Айрес»",
+          "img": "/images/ny-buenos.webp",
+          "price": 3000,
+          "weight": 1900,
+          "desc": "Филе миньон — 2 шт.\nРёбра BBQ\nСтейк рибай\nПечёные мини-перцы с травами и соусом\nКукуруза на гриле с пармезаном\nГренки из пшеничного хлеба\nЗапечённые мозговые косточки\nВяленые томаты\nТри соуса — трюфельный, чимичурри и перечный",
+          "nameEn": "Buenos Aires · New Year’s set",
+          "descEn": "Filet mignon — 2 pieces\nBBQ ribs\nRibeye steak\nRoasted mini peppers with herbs and sauce\nGrilled corn with Parmesan\nToasted wheat bread\nRoasted marrow bones\nSun-dried tomatoes\nThree sauces — truffle, chimichurri and peppercorn",
+          "summary": "Филе миньон, рёбра BBQ, рибай, запечённые мозговые косточки и три соуса.",
+          "summaryEn": "Filet mignon, BBQ ribs, ribeye, roasted marrow bones and three sauces."
+        },
+        {
+          "name": "Новогодний сет «5 брускет»",
+          "img": "/images/ny-bruschetta.webp",
+          "price": 500,
+          "weight": 400,
+          "desc": "Ассорти из пяти брускет с разными начинками.",
+          "nameEn": "5 bruschettas · New Year’s set",
+          "descEn": "A selection of five bruschettas with different toppings."
+        },
+        {
+          "name": "Салат «Мимоза»",
+          "img": "/images/ny-salads.webp",
+          "price": 400,
+          "weight": 500,
+          "desc": "Все 3 салата — 1 000 ฿. Скидка 200 ฿ за каждый комплект из трёх разных салатов.",
+          "nameEn": "Mimosa salad",
+          "descEn": "All 3 salads for 1,000 ฿. Save 200 ฿ on each set of three different salads.",
+          "short": "Мимоза",
+          "shortEn": "Mimosa"
+        },
+        {
+          "name": "Салат «Шуба»",
+          "img": "/images/ny-salads.webp",
+          "price": 400,
+          "weight": 500,
+          "desc": "Все 3 салата — 1 000 ฿. Скидка 200 ฿ за каждый комплект из трёх разных салатов.",
+          "nameEn": "Shuba salad",
+          "descEn": "All 3 salads for 1,000 ฿. Save 200 ฿ on each set of three different salads.",
+          "short": "Шуба",
+          "shortEn": "Shuba"
+        },
+        {
+          "name": "Салат «Оливье»",
+          "img": "/images/ny-salads.webp",
+          "price": 400,
+          "weight": 500,
+          "desc": "Все 3 салата — 1 000 ฿. Скидка 200 ฿ за каждый комплект из трёх разных салатов.",
+          "nameEn": "Olivier salad",
+          "descEn": "All 3 salads for 1,000 ฿. Save 200 ฿ on each set of three different salads.",
+          "short": "Оливье",
+          "shortEn": "Olivier"
+        }
+      ],
       "Супы": [
         {name: "Борщ", img: "/images/borsht.jpeg", price: 200, desc: "Традиционный наваристый борщ. Подается со сметаной, салом и русской горчицей. 300 грамм"},
         {name: "Солянка", img: "/images/Solyanka1.jpeg", price: 200, desc: "Сборная солянка с копченостями. Подается со сметаной и лимоном. 300 грамм"},
@@ -961,7 +1160,7 @@
     const cart = {};
     const customer = { address:"", name:"", phone:"", location:null };
     let fulfillmentType = 'DELIVERY';
-    const orderState = { when:"asap", hour:"10", minute:"00", comment:"" };
+    const orderState = { when:"asap", hour:"10", minute:"00", comment:"", holidayDate:"", holidayTime:"" };
     const accountState = { ready:false, profile:null, loyalty:{totalSpend:0,cashbackPercent:0,balance:0,maxRedeemPercent:20,ordersCount:0}, orders:[] };
     let bonusApplied = 0;
     let bonusTouched = false;
@@ -1134,9 +1333,10 @@
       const fulfillmentOk = fulfillmentType === 'PICKUP'
         ? contactOk
         : (contactOk && Boolean((customer.address || '').trim()) && validDistrict());
-      return accountState.ready && hasItems && fulfillmentOk && scheduledAtLeastOneHourAway();
+      return accountState.ready && hasItems && fulfillmentOk
+        && (hasHolidayItems() ? validHolidaySlot(orderState.holidayDate, orderState.holidayTime) : scheduledAtLeastOneHourAway());
     };
-    const itemsTotal = ()=> Object.values(cart).reduce((s,i)=> s + i.qty*i.price, 0);
+    const itemsTotal = ()=> Object.values(cart).reduce((s,i)=> s + i.qty*i.price, 0) - saladDiscount(cart);
 
     function updateDeliveryFee(){
       deliveryFee = fulfillmentType === 'PICKUP' ? 0 : (validDistrict()?DELIVERY_FEES[districtSelect.value]:0);
@@ -1175,11 +1375,15 @@
     }
 
     function updateTotals() {
+      syncHolidaySchedule();
       const baseItems = itemsTotal();
 
       updateDeliveryFee();
       const effectiveDelivery = deliveryFee;
-      itemsTotalEl.textContent = baseItems;
+      const savings = saladDiscount(cart);
+      itemsTotalEl.textContent = baseItems + savings;
+      holidayDiscountRow.hidden = !savings;
+      holidayDiscountRow.textContent = ruOrEn('Скидка за три салата','Salad set discount') + ' −' + savings + ' ฿';
 
       const maxBonus = getMaxBonusForCart();
 
@@ -1246,6 +1450,9 @@
       document.getElementById('hero-heading').innerHTML=language==='ru'?'Русская кухня.<br>Американский смокер.':'Russian cuisine.<br>American smoker.';
       document.getElementById('hero-intro').textContent=language==='ru'?'Любимые домашние блюда и мясо из американского смокера. Закажите доставку или самовывоз.':'Homestyle classics and meat from our American smoker. Order delivery or pickup.';
       document.getElementById('hero-hours').textContent=language==='ru'?'10:00–22:00 · ПН–СБ':'10:00–22:00 · MON–SAT';
+      translateHolidaySchedule();
+      holidayHero.querySelector('img').alt = t.categories[NY_CATEGORY];
+      holidayHero.querySelector('span').textContent = ruOrEn('Выбрать блюда ↓','Choose dishes ↓');
       document.getElementById('hero-menu').textContent=language==='ru'?'Смотреть меню':'Explore menu';
       document.getElementById('hero-subscription').setAttribute('aria-label',language==='ru'?'MealPoint — обеды по подписке':'MealPoint — meal subscriptions');
       document.getElementById('menu-heading').textContent=language==='ru'?'Меню':'Menu';
@@ -1440,12 +1647,19 @@
         const date=new Date(order.created_at);
         left.innerHTML=`<strong>Заказ №${order.id}</strong><div class="muted">${date.toLocaleString('ru-RU')}</div>`;
         const total=document.createElement('strong'); total.textContent=`${order.total} ฿`;
+        if(nyDays.some(input=>input.value===order.order_date) && nySlots.includes(order.order_time)
+           && order.items?.some(item=>isHolidayDish(item.name))){
+          left.append(holidayElement('div','ny-history',ruOrEn('Получение · ','Scheduled · ')+holidayLabel(order.order_date,order.order_time)));
+        }
         head.append(left,total);
         const itemsWrap=document.createElement('div'); itemsWrap.className='history-items';
         (order.items||[]).forEach(item=>{
           const row=document.createElement('div'); row.className='history-item';
           const img=document.createElement('img'); img.src=item.img || findCurrentMenuItem(item.name)?.img || '/images/logo.jpg'; img.alt=item.name;
-          const text=document.createElement('div'); text.innerHTML=`<strong>${item.name}</strong><div class="muted">${item.qty} × ${item.price} ฿</div>`;
+          const text=document.createElement('div');
+          const title=document.createElement('strong'); title.textContent=getDishName(item.name);
+          const detail=document.createElement('div'); detail.className='muted'; detail.textContent=`${item.qty} × ${item.price} ฿`;
+          text.append(title, detail);
           const sum=document.createElement('div'); sum.textContent=`${item.qty*item.price} ฿`;
           row.append(img,text,sum); itemsWrap.append(row);
         });
@@ -1457,17 +1671,24 @@
 
     function repeatOrder(order){
       Object.keys(cart).forEach(k=>delete cart[k]);
-      (order.items||[]).forEach(item=>{
+      expandOrderItems(order.items).forEach(item=>{
         const current=findCurrentMenuItem(item.name);
-        cart[item.name]={qty:Number(item.qty)||1, price:(current?.price ?? Number(item.price) ?? 0), img:current?.img || item.img || ''};
+        const qty = Math.min(50, (cart[item.name]?.qty || 0) + (Number(item.qty) || 1));
+        cart[item.name]={qty, price:current?.price ?? Number(item.price), img:current?.img || item.img || ''};
       });
       if(accountState.profile){
         customer.name=accountState.profile.name||customer.name;
         customer.phone=accountState.profile.phone||customer.phone;
         customer.address=accountState.profile.address||customer.address;
       }
+      resetHolidaySchedule();
       renderCartItems(); renderAddrSummary(); updateTotals(); closeAccountModal();
       if(!accountState.ready){ openAccountModal(); bootstrapAccount(); return; }
+      if(hasHolidayItems()){
+        nySchedule.scrollIntoView({block:'center'});
+        nyDays.find(input=>!input.disabled)?.focus({preventScroll:true});
+        return;
+      }
       if(!canCheckout()){ alert(language==='ru' ? 'Заполните данные заказа и адрес доставки.' : 'Complete the order details and delivery address.'); return; }
       submitOrder();
     }
@@ -1617,7 +1838,284 @@
     }
 
     /* ==== Картинки категорий ==== */
+    /* Новогоднее меню. В корзине и запросе всегда храним отдельные порции. */
+    const NY_CATEGORY = 'Новогоднее меню 2027';
+    const SALAD_NAMES = ['Салат «Мимоза»', 'Салат «Шуба»', 'Салат «Оливье»'];
+    const SALAD_BUNDLE = 'Три салата (Мимоза, Шуба, Оливье)';
+    const SALAD_BUNDLE_PRICE = 1000;
+    const holidayHero = document.getElementById('holiday-hero');
+    const holidayDiscountRow = document.getElementById('holiday-discount');
+    const ruOrEn = (ru, en) => language === 'ru' ? ru : en;
+
+    const nySchedule = document.getElementById('ny-schedule');
+    const nyDays = [...nySchedule.querySelectorAll('[name="ny-date"]')];
+    const nyTime = document.getElementById('ny-time');
+    const nyComment = document.getElementById('ny-comment');
+    const nySlots = Array.from({length:25}, (_, i) =>
+      (16 + Math.floor(i / 4)) + ':' + String(i % 4 * 15).padStart(2,'0'));
+    for(const time of nySlots) nyTime.add(new Option(time, time));
+
+    function isHolidayDish(name){
+      return name === SALAD_BUNDLE || CATEGORIES[NY_CATEGORY]?.some(item => item.name === name);
+    }
+    function hasHolidayItems(items=cart){
+      return Object.keys(items).some(isHolidayDish);
+    }
+    function validHolidaySlot(date, time, now=Date.now()){
+      return nyDays.some(input => input.value === date) && nySlots.includes(time)
+        && Date.parse(date+'T'+time+':00+07:00') > now;
+    }
+    function holidayDateLabel(date){
+      const day = date.slice(-2);
+      return ruOrEn(day+' декабря','December '+day);
+    }
+    function holidayLabel(date, time){
+      return holidayDateLabel(date)+' 2026 · '+time;
+    }
+    function holidayConfirmation(payload){
+      if(!hasHolidayItems(payload.items)) return '';
+      const method = payload.fulfillmentType==='PICKUP' ? ruOrEn('Самовывоз','Pickup') : ruOrEn('Доставка','Delivery');
+      return method+' · '+holidayLabel(payload.orderDate,payload.orderTime);
+    }
+    function showHolidayConfirmation(payload){
+      const note = document.getElementById('ny-confirm');
+      note.textContent = holidayConfirmation(payload);
+      note.hidden = !note.textContent;
+    }
+    function managerLink(){
+      const link = holidayElement('a','ny-manager',ruOrEn('менеджером','manager'));
+      link.href = 'https://t.me/SmokefactoryBBQ';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.addEventListener('click',event=>{
+        const app = window.Telegram?.WebApp;
+        if(!app?.openTelegramLink || app.platform==='unknown') return;
+        try{ app.openTelegramLink(link.href); event.preventDefault(); }catch(_){ /* Открыть обычную ссылку. */ }
+      });
+      return link;
+    }
+    function fillHolidayNotice(box){
+      const dates = holidayElement('strong','',ruOrEn('30–31 декабря с 16:00 до 22:00.', 'December 30–31, from 16:00 to 22:00.'));
+      const help = document.createElement('small');
+      help.append(ruOrEn('Если вам необходимо получить Новогоднее меню в другие дни, свяжитесь с ',
+                         'For other dates, please contact our '), managerLink(), '.');
+      box.replaceChildren(ruOrEn('Осуществляем доставку и самовывоз Новогоднего меню ',
+                                 'Our New Year’s menu is available for delivery and pickup on '), dates, help);
+      return box;
+    }
+    function translateHolidaySchedule(){
+      fillHolidayNotice(document.getElementById('ny-announcement'));
+      for(const input of nyDays) input.nextElementSibling.textContent = holidayDateLabel(input.value);
+      nyComment.placeholder = ruOrEn('Комментарий к заказу','Order notes');
+      nyComment.setAttribute('aria-label',nyComment.placeholder);
+    }
+    function resetHolidaySchedule(){
+      orderState.holidayDate = '';
+      orderState.holidayTime = '';
+    }
+    function syncHolidaySchedule(){
+      const active = hasHolidayItems();
+      nySchedule.hidden = !active;
+      openTimeBtn.hidden = active;
+      if(!active){ resetHolidaySchedule(); return; }
+      const now = Date.now();
+      for(const input of nyDays){
+        input.disabled = !validHolidaySlot(input.value,'22:00',now);
+        input.checked = !input.disabled && orderState.holidayDate === input.value;
+      }
+      if(!nyDays.some(input => input.checked)) resetHolidaySchedule();
+      const date = orderState.holidayDate;
+      if(!validHolidaySlot(date, orderState.holidayTime, now)) orderState.holidayTime = '';
+      const ended = nyDays.every(input => input.disabled);
+      const pickup = fulfillmentType==='PICKUP';
+      document.getElementById('ny-legend').textContent = pickup
+        ? ruOrEn('Дата самовывоза · 2026','Pickup date · 2026')
+        : ruOrEn('Дата доставки · 2026','Delivery date · 2026');
+      document.getElementById('ny-time-label').textContent = ruOrEn('Время на Пхукете','Phuket time')+' · 16:00–22:00';
+      nyTime.disabled = !date;
+      nyTime.options[0].textContent = ended ? ruOrEn('Нет доступного времени','No times available')
+        : date ? ruOrEn('Выберите время','Choose a time') : ruOrEn('Сначала выберите дату','Choose a date first');
+      for(const option of nyTime.options){
+        option.disabled = !validHolidaySlot(date, option.value, now);
+      }
+      nyTime.value = orderState.holidayTime;
+      const help = document.getElementById('ny-help');
+      const mixed = Object.keys(cart).some(name => !isHolidayDish(name));
+      const state = [language,ended,mixed].join('/');
+      if(help.dataset.state !== state){
+        help.dataset.state = state;
+        const message = ended ? ruOrEn('Приём предзаказов завершён. Свяжитесь с ','Preorders have closed. Contact our ')
+          : ruOrEn('Для другой даты свяжитесь с ','For other dates, contact our ');
+        help.replaceChildren(message,managerLink(),'.');
+        if(mixed && !ended) help.prepend(ruOrEn('Выбранное время действует для всего заказа. ',
+                                                 'The selected time applies to the entire order. '));
+      }
+      if(nyComment.value !== orderState.comment) nyComment.value = orderState.comment || '';
+    }
+    function refreshHolidaySchedule(){
+      if(nySchedule.hidden) return;
+      syncHolidaySchedule();
+      syncCheckoutBtn();
+    }
+    for(const input of nyDays) input.addEventListener('change',()=>{
+      orderState.holidayDate = input.value;
+      refreshHolidaySchedule();
+    });
+    nyTime.addEventListener('change',()=>{
+      orderState.holidayTime = nyTime.value;
+      refreshHolidaySchedule();
+    });
+    nyComment.addEventListener('input',()=>{ orderState.comment = nyComment.value; });
+    document.addEventListener('visibilitychange',()=>{ if(!document.hidden) refreshHolidaySchedule(); });
+    setInterval(refreshHolidaySchedule, 60000);
+
+    function registerHolidayMenu(){
+      translations.ru.categories[NY_CATEGORY] = NY_CATEGORY;
+      translations.en.categories[NY_CATEGORY] = 'New Year’s Menu 2027';
+      dishTranslations.en.names[SALAD_BUNDLE] = 'Three salads (Mimosa, Shuba, Olivier)';
+      for(const item of CATEGORIES[NY_CATEGORY] || []){
+        dishTranslations.en.names[item.name] = item.nameEn;
+        dishTranslations.en.descByName[item.name] = item.descEn;
+      }
+      holidayHero.disabled = !CATEGORIES[NY_CATEGORY]?.length;
+      holidayHero.onclick = () => {
+        const btn = catStrip.querySelector('.cat-holiday');
+        if(!btn) return;
+        catStrip.scrollLeft = 0;
+        btn.click();
+        document.getElementById('cat-'+slug(NY_CATEGORY))?.focus({preventScroll:true});
+      };
+    }
+
+    function saladDiscount(items){
+      const sets = Math.min(...SALAD_NAMES.map(name => items[name]?.qty || 0));
+      if(!sets) return 0;
+      const regular = SALAD_NAMES.reduce((sum, name) => sum + items[name].price, 0);
+      return sets * (regular - SALAD_BUNDLE_PRICE);
+    }
+
+    // Чек содержит одну строку за комплект. При повторе возвращаем порции для редактирования.
+    function expandOrderItems(items){
+      return (items || []).flatMap(item => item.name === SALAD_BUNDLE
+        ? SALAD_NAMES.map(name => ({name, qty:item.qty})) : [item]);
+    }
+
+    function addHolidayItems(items){
+      if(items.some(item => cart[item.name]?.qty >= 50)){
+        alert(ruOrEn('Максимум 50 порций одного блюда.', 'Maximum 50 portions per dish.'));
+        return;
+      }
+      for(const {name, price, img} of items){
+        cart[name] = {qty:(cart[name]?.qty || 0) + 1, price, img};
+      }
+      renderCartItems();
+      updateTotals();
+    }
+
+    function holidayElement(tag, style, text){
+      const el = document.createElement(tag);
+      el.className = style;
+      if(text) el.textContent = text;
+      return el;
+    }
+
+    function holidayButton(style, label, run){
+      const btn = holidayElement('button', style, label);
+      btn.type = 'button';
+      btn.onclick = run;
+      return btn;
+    }
+
+    function holidayCard(items, title){
+      const card = holidayElement('article','menu-card ny-card');
+      card.dataset.search = [NY_CATEGORY, translations.en.categories[NY_CATEGORY], title,
+        ...items.flatMap(i => [i.name,i.nameEn,i.desc,i.descEn,i.short,i.shortEn])].join(' ').toLocaleLowerCase();
+      const poster = holidayButton('ny-poster','', () => openDishPhoto({name:title,img:items[0].img},poster));
+      poster.setAttribute('aria-label',ruOrEn('Увеличить фото ','Enlarge photo of ')+title);
+      poster.setAttribute('aria-haspopup','dialog');
+      const img = new Image(1638,2048);
+      img.alt = title;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.src = items[0].img;
+      poster.append(img);
+      const body = holidayElement('div','card-body');
+      body.append(holidayElement('div','card-title',title));
+      card.append(poster,body);
+      return {card, body};
+    }
+
+    function holidaySetCard(item){
+      const name = getDishName(item.name);
+      const {card,body} = holidayCard([item],name);
+      body.append(holidayElement('div','ny-weight',item.weight + ruOrEn(' г',' g')));
+      const description = getDishDesc(item.name,item.desc);
+      const teaser = holidayElement('div','ny-desc',ruOrEn(item.summary,item.summaryEn) || description);
+      body.append(teaser);
+      if(item.summary){
+        const details = holidayElement('dialog','ny-dialog');
+        details.setAttribute('aria-label',name);
+        const open = holidayButton('ny-contents',ruOrEn('Состав сета','What’s included'),()=>{
+          details.showModal();
+          lockBodyScroll();
+          list.scrollTop = 0;
+        });
+        open.setAttribute('aria-haspopup','dialog');
+        const head = holidayElement('div','ny-modal-head');
+        const close = holidayButton('ny-close','×',()=>details.close());
+        close.setAttribute('aria-label',ruOrEn('Закрыть','Close'));
+        head.append(holidayElement('h3','',name),close);
+        const list = document.createElement('ul');
+        for(const line of description.split('\n')) list.append(holidayElement('li','',line));
+        const footer = holidayElement('div','ny-modal-foot');
+        const add = holidayButton('add-btn',ruOrEn('В корзину','Add to cart')+' · '+item.price+' ฿',()=>{
+          details.close();
+          addHolidayItems([item]);
+        });
+        footer.append(holidayElement('span','ny-weight',item.weight+ruOrEn(' г',' g')),add);
+        details.append(head,list,footer);
+        details.addEventListener('close',unlockBodyScroll);
+        details.onclick = event=>{if(event.target === details) details.close();};
+        body.append(open,details);
+      }
+      const foot = holidayElement('div','card-footer');
+      const add = holidayButton('add-btn',ruOrEn('+ В корзину','+ Add'),()=>addHolidayItems([item]));
+      add.setAttribute('aria-label',translations[language].addToCart+' · '+name);
+      foot.append(holidayElement('div','card-price',item.price+' ฿'),add);
+      body.append(foot);
+      return card;
+    }
+
+    function holidaySaladCard(salads){
+      const {card,body} = holidayCard(salads,ruOrEn('Новогодние салаты','New Year’s salads'));
+      const first = salads[0];
+      body.append(holidayElement('div','ny-weight',ruOrEn('По '+first.weight+' г',first.weight+' g each')));
+      const choices = holidayElement('div','ny-choices');
+      for(const item of salads){
+        const add = holidayButton('ny-choice','',()=>addHolidayItems([item]));
+        add.setAttribute('aria-label',translations[language].addToCart+' · '+getDishName(item.name)+' · '+item.price+' ฿');
+        add.append(holidayElement('span','',ruOrEn(item.short,item.shortEn)),
+                   holidayElement('span','',item.price+' ฿ ＋'));
+        choices.append(add);
+      }
+      body.append(choices, holidayElement('div','ny-offer',getDishDesc(first.name,first.desc)));
+      const all = holidayButton('add-btn ny-all',ruOrEn('+ Все 3 за 1 000 ฿','+ All 3 for 1,000 ฿'),()=>addHolidayItems(salads));
+      body.append(all);
+      return card;
+    }
+
+    function renderHolidayGrid(items){
+      const grid = holidayElement('div','menu-grid ny-grid');
+      for(const item of items){
+        if(!SALAD_NAMES.includes(item.name)) grid.append(holidaySetCard(item));
+      }
+      const salads = items.filter(i => SALAD_NAMES.includes(i.name));
+      if(salads.length === SALAD_NAMES.length) grid.append(holidaySaladCard(salads));
+      return grid;
+    }
+
     const CAT_IMAGES = {
+      [NY_CATEGORY]: "/images/ny-menu.webp",
       "Супы": "/images/borsht.jpeg",
       "Основные блюда": "/images/befstroganof.jpeg",
       "Салаты": "/images/salat cezar.jpeg",
@@ -1632,6 +2130,7 @@
       Object.keys(CATEGORIES).forEach(cat=>{
         const btn=document.createElement('button');
         btn.className='cat-btn';
+        if(cat===NY_CATEGORY)btn.classList.add('cat-holiday');
         if(cat==='30 дней неодинаковой еды')btn.classList.add('cat-mealpoint');
         btn.setAttribute('type','button');
         const categoryLabel=cat==='30 дней неодинаковой еды'?'MealPoint':cat==='Cоленья'&&language==='en'?'Pickles':(translations[language].categories[cat] || cat);
@@ -1717,6 +2216,14 @@
         title.id='cat-'+slug(cat);
           title.textContent = translations[language].categories[cat] || (cat==='Cоленья'&&language==='en'?'Pickles':cat);
         wrap.appendChild(title);
+
+        if(cat === NY_CATEGORY){
+          title.classList.add('ny-heading');
+          title.tabIndex = -1;
+          wrap.append(fillHolidayNotice(holidayElement('div','ny-notice')),renderHolidayGrid(items));
+          menuRoot.appendChild(wrap);
+          return;
+        }
 
         if(cat === '30 дней неодинаковой еды'){
           const promo=document.createElement('div');
@@ -1816,6 +2323,7 @@
         const disp=document.createElement('span'); disp.className='qty-display'; disp.textContent=item.qty;
         const plus=document.createElement('button'); plus.className='qty-btn'; plus.textContent='+';
         minus.onclick=()=>{ item.qty-=1; if(item.qty<=0) delete cart[name]; renderCartItems(); updateTotals(); };
+        plus.disabled = item.qty >= 50;
         plus.onclick =()=>{ item.qty+=1; renderCartItems(); updateTotals(); };
         qty.append(minus, disp, plus);
 
@@ -2132,7 +2640,9 @@
         lines.push(`${n}: ${i.qty} × ${i.price} = ${i.qty * i.price} ฿`);
       });
 
-      lines.push(`Сумма блюд: ${baseItemsTotal} ฿`);
+      const savings = saladDiscount(payload.items);
+      if(savings) lines.push(`Скидка за три салата: −${savings} ฿`);
+      lines.push(`Сумма блюд: ${baseItemsTotal - savings} ฿`);
       lines.push(payload.fulfillmentType === 'PICKUP' ? 'Получение: Самовывоз' : `Доставка: ${payload.delivery} ฿`);
       if (payload.bonusRequested) lines.push(`Использовано бонусов: -${payload.bonusRequested} ฿`);
       lines.push(`Итого: ${payload.total} ฿`);
@@ -2147,7 +2657,9 @@
       lines.push(`Имя: ${payload.name}`);
       if(payload.fulfillmentType !== 'PICKUP') lines.push(`Адрес: ${payload.address_plain || payload.address}`);
       if (payload.comment) lines.push(`Комментарий: ${payload.comment}`);
-      lines.push(`Когда: ${payload.orderWhen === "asap" ? "Ближайшее" : payload.orderTime}`);
+      lines.push('Когда: ' + (hasHolidayItems(payload.items)
+        ? payload.orderDate.split('-').reverse().join('.') + ' в ' + payload.orderTime
+        : payload.orderWhen === 'asap' ? 'Ближайшее' : payload.orderTime));
       return lines.join("\n");
     }
 
@@ -2163,8 +2675,14 @@
         }
 
         // Весь заказ уходит в действующий tgfoodbot.
-        // Бот сам сохраняет заказ, считает ETA, отправляет его на кухню и в чековую программу.
-        Telegram.WebApp.sendData(JSON.stringify(payload));
+        // Бот сохраняет заказ и формирует чек. Для предзаказов таймер кухни не запускается.
+        // Длинные смешанные заказы могут выйти за лимит Telegram. Бот строит текст из items.
+        let data = JSON.stringify(payload);
+        if(new TextEncoder().encode(data).length > 4096){
+          const {summary, ...order} = payload;
+          data = JSON.stringify(order);
+        }
+        Telegram.WebApp.sendData(data);
 
         // sendData обычно закрывает Mini App автоматически. Это резерв на клиентах, где окно остаётся открытым.
         setTimeout(()=>{
@@ -2179,7 +2697,7 @@
     }
 
     async function finalizeOrderSend(payload){
-      const closed = isClosedBangkok(payload.orderDate, payload.orderWhen==='scheduled' ? payload.orderTime : null);
+      const closed = !hasHolidayItems(payload.items) && isClosedBangkok(payload.orderDate, payload.orderWhen==='scheduled' ? payload.orderTime : null);
       if (closed){
         payloadPendingForClose = payload;
         openClosedModal();
@@ -2202,6 +2720,7 @@
       paymentQrTotal.textContent=(language==='ru'?'К оплате: ':'Total: ')+amount.toFixed(2)+' ฿';
       paymentQrNote.textContent=language==='ru'?'После оплаты, пришлите пожалуйста чек':'After payment, please send the receipt';
       paymentPaid.textContent=language==='ru'?'Я оплатил!':'I paid!';
+      showHolidayConfirmation(payload);
       paymentQrModal.classList.add('active');
       lockBodyScroll();
     }
@@ -2240,6 +2759,7 @@
           : `Total: <strong>${rubTotal.toLocaleString('en-US')} RUB</strong><div style="font-size:14px;font-weight:600;margin-top:6px">Rate: 1 THB = ${rate.toFixed(2)} RUB</div>`);
         paymentQrNote.textContent=language==='ru'?'После оплаты, пришлите пожалуйста чек':'After payment, please send the receipt';
         paymentPaid.textContent=language==='ru'?'Я оплатил!':'I paid!';
+        showHolidayConfirmation(payload);
         paymentQrModal.classList.add('active');
         lockBodyScroll();
       }catch(e){
@@ -2273,19 +2793,26 @@
       if(fulfillmentType==='DELIVERY'&&!validDistrict()){districtTouched=true;syncDistrictValidation();districtSelect.focus();return;}
       if(!accountState.ready){ openAccountModal(); bootstrapAccount(); return; }
       syncInlineCustomer();
+      const holiday = hasHolidayItems();
+      if(holiday && !validHolidaySlot(orderState.holidayDate, orderState.holidayTime)){
+        refreshHolidaySchedule();
+        nySchedule.scrollIntoView({block:'center'});
+        alert(ruOrEn('Выберите доступную дату и время получения заказа.','Choose an available date and time.'));
+        return;
+      }
       if(!canCheckout()){
         alert(language==='ru' ? 'Заполните имя, телефон и адрес доставки.' : 'Complete your name, phone and delivery address.');
         return;
       }
-      if(orderState.when==='scheduled' && !scheduledAtLeastOneHourAway()){
+      if(!holiday && orderState.when==='scheduled' && !scheduledAtLeastOneHourAway()){
         alert(language==='ru' ? 'Можно выбрать время не раньше чем через 1 час.' : 'Selected time must be at least 1 hour from now.');
         return;
       }
 
       const items = {};
       Object.entries(cart).forEach(([n, i]) => { items[n] = { qty: i.qty, price: i.price, img:i.img||'' }; });
-      const whenVal = orderState.when;
-      const orderTime = whenVal === 'scheduled' ? `${orderState.hour}:${orderState.minute}` : '';
+      const whenVal = holiday ? 'scheduled' : orderState.when;
+      const orderTime = holiday ? orderState.holidayTime : whenVal === 'scheduled' ? `${orderState.hour}:${orderState.minute}` : '';
       const payMethod = document.querySelector('input[name="payment"]:checked')?.value || 'PromptPay';
       if(fulfillmentType==='DELIVERY' && payMethod==='Cash'){
         alert(language==='ru'?'Cash доступен только при самовывозе.':'Cash is available for pickup only.');
@@ -2312,7 +2839,7 @@
         bonusRequested: Math.min(bonusApplied, getMaxBonusForCart()),
         total: Math.max(0, itemsTotal() - Math.min(bonusApplied, getMaxBonusForCart()) + deliveryFee),
         orderRequestId:(window.crypto && typeof window.crypto.randomUUID === 'function') ? window.crypto.randomUUID() : `order-${Date.now()}-${Math.random().toString(16).slice(2)}`,
-        orderDate: todayISO(),
+        orderDate: holiday ? orderState.holidayDate : todayISO(),
         orderTime,
         orderWhen: whenVal,
         payMethod
@@ -2379,11 +2906,9 @@
 
     function init(){
       loadState();
+      registerHolidayMenu();
       setLanguage(language);
-      renderCats(); renderMenu(); renderCartItems();
-      renderAddrSummary();
       fillUIHoursOnce();
-      updateTotals();
       setTimeout(()=>bootstrapAccount(), 150);
     }
     init();
