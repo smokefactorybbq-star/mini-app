@@ -2041,14 +2041,40 @@
       return link;
     }
     function fillHolidayNotice(box){
-      const dates = holidayElement('strong','',ruOrEn('30–31 декабря с 16:00 до 22:00.', 'December 30–31, from 16:00 to 22:00.'));
-      const help = document.createElement('small');
-      help.append(ruOrEn('Если вам необходимо получить Новогоднее меню в другие дни, свяжитесь с ',
-                         'For other dates, please contact our '), managerLink(), '.');
-      box.replaceChildren(ruOrEn('Осуществляем доставку и самовывоз Новогоднего меню ',
-                                 'Our New Year’s menu is available for delivery and pickup on '), dates, help);
-      return box;
-    }
+  const deadline = holidayElement('strong','',ruOrEn(
+    '29 декабря.',
+    'December 29.'
+  ));
+
+  const dates = holidayElement('strong','',ruOrEn(
+    '30–31 декабря с 16:00 до 22:00.',
+    'December 30–31, from 16:00 to 22:00.'
+  ));
+
+  const help = document.createElement('small');
+
+  help.append(ruOrEn(
+    'Если вам необходимо получить Новогоднее меню в другие дни, свяжитесь с ',
+    'For other dates, please contact our '
+  ), managerLink(), '.');
+
+  box.replaceChildren(
+    ruOrEn(
+      'Принимаем заказы на новогоднее меню до ',
+      'We accept New Year’s menu orders until '
+    ),
+    deadline,
+    document.createElement('br'),
+    ruOrEn(
+      'Осуществляем доставку и самовывоз Новогоднего меню ',
+      'Our New Year’s menu is available for delivery and pickup on '
+    ),
+    dates,
+    help
+  );
+
+  return box;
+}
     function translateHolidaySchedule(){
       fillHolidayNotice(document.getElementById('ny-announcement'));
       for(const input of nyDays) input.nextElementSibling.textContent = holidayDateLabel(input.value);
